@@ -1145,6 +1145,241 @@
             font-weight: 500;
             line-height: 1.4;
         }
+
+        /* ─── Trade Manager Styles ─── */
+        .manager-badge {
+            font-size: 10px;
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        .manager-badge:hover {
+            background: rgba(139, 92, 246, 0.3);
+            border-color: #8b5cf6;
+        }
+
+        .manager-badge.unset {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            border-color: rgba(255, 255, 255, 0.06);
+            font-style: italic;
+        }
+
+        .manager-edit-inline {
+            font-size: 11px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            border-radius: 5px;
+            color: #c4b5fd;
+            padding: 2px 8px;
+            outline: none;
+            width: 110px;
+            transition: all 0.2s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .manager-edit-inline:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 8px rgba(139, 92, 246, 0.3);
+        }
+
+        .mgr-all-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: rgba(139, 92, 246, 0.08);
+            color: #a78bfa;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .mgr-all-btn:hover {
+            background: rgba(139, 92, 246, 0.18);
+            border-color: #8b5cf6;
+        }
+
+        .mgr-all-btn.active {
+            background: rgba(139, 92, 246, 0.25);
+            border-color: #8b5cf6;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+            color: #c4b5fd;
+        }
+
+        .manager-card {
+            background: var(--card-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .manager-card:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            background: rgba(139, 92, 246, 0.04);
+        }
+
+        .manager-card.selected {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.08);
+        }
+
+        .manager-card-header {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .manager-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .manager-name-txt {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .manager-regions-list {
+            padding: 0 14px 12px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .manager-region-chip {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            border: 1px solid;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+
+        .manager-region-chip:hover {
+            opacity: 0.75;
+        }
+
+        .mgr-map-label {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            width: auto !important;
+            height: auto !important;
+            overflow: visible !important;
+        }
+
+        /* ─── Sales Team Styles ─── */
+        .sales-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            user-select: none;
+            line-height: 1.5;
+        }
+        .sales-badge.unset {
+            background: rgba(255,255,255,0.03);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255,255,255,0.06);
+            font-style: italic;
+        }
+        .sales-badge.unset:hover {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .sales-badge.sales-1 {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .sales-badge.sales-1:hover {
+            background: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+        .sales-badge.sales-2 {
+            background: rgba(56, 189, 248, 0.18);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+        .sales-badge.sales-2:hover {
+            background: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+        .sales-card {
+            background: var(--card-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .sales-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        .sales-card.sales-1-card:hover, .sales-card.sales-1-card.selected {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .sales-card.sales-2-card:hover, .sales-card.sales-2-card.selected {
+            border-color: #0284c7;
+            background: rgba(2, 132, 199, 0.08);
+        }
+        .sales-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sales-team-title {
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sales-1-title { color: #34d399; }
+        .sales-2-title { color: #38bdf8; }
     </style>
 </head>
 
@@ -1197,6 +1432,8 @@
             <div class="tabs">
                 <button class="tab-btn active" id="tab-regions-btn" onclick="switchTab('regions')">Regions</button>
                 <button class="tab-btn" id="tab-detail-btn" onclick="switchTab('detail')">Selected Port</button>
+                <button class="tab-btn" id="tab-mgr-btn" onclick="switchTab('mgr')">Trade Mgr</button>
+                <button class="tab-btn" id="tab-sales-btn" onclick="switchTab('sales')">Sales</button>
             </div>
 
             <!-- TAB CONTENT -->
@@ -1205,6 +1442,30 @@
                 <div class="tab-panel active" id="panel-regions">
                     <div class="list-container" id="regions-list-container">
                         <!-- Instantiated via JS -->
+                    </div>
+                </div>
+
+                <!-- Trade Manager Tab Panel -->
+                <div class="tab-panel" id="panel-mgr">
+                    <button class="mgr-all-btn" id="btn-all-managers">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2"
+                            fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        All Managers View
+                    </button>
+                    <div class="list-container" id="manager-list-container">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Sales Team Tab Panel -->
+                <div class="tab-panel" id="panel-sales">
+                    <div class="list-container" id="sales-list-container" style="gap:14px;">
+                        <!-- Populated via JS -->
                     </div>
                 </div>
 
@@ -1432,6 +1693,18 @@
         let selectedPort = null;
         let showAllRegionsMode = false;
         let showActiveRegionHighlightMode = true;
+
+        // Trade Manager state
+        let tradeManagers = {};       // { regionName: managerName }
+        let managerColors = {};       // { managerName: hsl color }
+        let activeManagerName = null; // currently selected manager in Trade Mgr tab
+        let showAllManagersMode = false;
+        let managerMapLabels = [];    // L.marker array for map labels
+
+        // Sales Team state
+        let salesTeams = {};          // { regionName: "Sales 1" | "Sales 2" }
+        let activeSalesTeam = null;   // "Sales 1" or "Sales 2"
+        let salesMapLabels = [];      // L.marker array for sales labels
 
         // Populate regions and colors
         function initRegions() {
@@ -1705,12 +1978,17 @@
                 // Header row (click = toggle map + accordion)
                 const header = document.createElement('div');
                 header.className = 'region-card-header';
+                const mgrName = tradeManagers[reg] || '';
+                const salesTeam = salesTeams[reg] || '';
+                const salesBadgeClass = salesTeam === 'Sales 1' ? 'sales-1' : (salesTeam === 'Sales 2' ? 'sales-2' : 'unset');
                 header.innerHTML = `
-                    <div class="region-info">
+                    <div class="region-info" style="min-width:0;flex:1;overflow:hidden;">
                         <span class="region-color-badge" style="background-color:${color}; color:${color};"></span>
-                        <span class="region-name-txt">${reg}</span>
+                        <span class="region-name-txt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${reg}</span>
                     </div>
-                    <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+                        <span class="manager-badge ${mgrName ? '' : 'unset'}" data-region="${reg}" title="${mgrName ? 'Trade Manager: ' + mgrName : 'Click to assign Trade Manager'}">${mgrName || '+ Mgr'}</span>
+                        <span class="sales-badge ${salesBadgeClass}" data-region="${reg}" title="Click to toggle Sales Team (Sales 1 / Sales 2)">${salesTeam || '+ Sales'}</span>
                         <span class="region-count-badge">${count} ports</span>
                         <svg class="region-chevron" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="6 9 12 15 18 9"></polyline>
@@ -1718,6 +1996,16 @@
                     </div>
                 `;
                 card.appendChild(header);
+                // Manager badge inline edit handler
+                header.querySelector('.manager-badge').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openManagerEditInline(e.currentTarget, reg);
+                });
+                // Sales badge cycle toggle handler (Unset -> Sales 1 -> Sales 2 -> Unset)
+                header.querySelector('.sales-badge').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleSalesTeam(reg);
+                });
 
                 // Drawer (hidden by default)
                 const drawer = document.createElement('div');
@@ -1849,6 +2137,557 @@
                     const bounds = L.latLngBounds(latLngs);
                     map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 10, duration: 1.2 });
                 }
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // Trade Manager – Data Management & Map Visualization
+        // ═══════════════════════════════════════════════════════════
+
+        function initTradeManagers() {
+            const stored = localStorage.getItem('TRADE_MANAGERS_DATA');
+            if (stored) {
+                try { tradeManagers = JSON.parse(stored); } catch (e) { tradeManagers = {}; }
+            }
+        }
+
+        function saveTradeManagers() {
+            localStorage.setItem('TRADE_MANAGERS_DATA', JSON.stringify(tradeManagers));
+        }
+
+        function getUniqueManagers() {
+            const set = new Set(Object.values(tradeManagers).filter(v => v && v.trim() !== ''));
+            return [...set].sort();
+        }
+
+        function assignManagerColors() {
+            managerColors = {};
+            const managers = getUniqueManagers();
+            managers.forEach((mgr, index) => {
+                const hue = (index * 137.5 + 55) % 360;
+                managerColors[mgr] = `hsl(${hue}, 75%, 62%)`;
+            });
+        }
+
+        function openManagerEditInline(badgeEl, regionName) {
+            const currentValue = tradeManagers[regionName] || '';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'manager-edit-inline';
+            input.value = currentValue;
+            input.placeholder = 'Manager name...';
+            badgeEl.replaceWith(input);
+            input.focus();
+            if (currentValue) input.select();
+
+            const save = () => {
+                const newName = input.value.trim();
+                if (newName) {
+                    tradeManagers[regionName] = newName;
+                } else {
+                    delete tradeManagers[regionName];
+                }
+                saveTradeManagers();
+                assignManagerColors();
+                renderSidebarUI();
+                // If Trade Mgr tab is currently active, refresh it
+                if (document.getElementById('panel-mgr').classList.contains('active')) {
+                    renderTradeManagerTab();
+                }
+            };
+
+            input.addEventListener('blur', save);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+                if (e.key === 'Escape') {
+                    input.removeEventListener('blur', save);
+                    renderSidebarUI();
+                }
+            });
+        }
+
+        function renderTradeManagerTab() {
+            assignManagerColors();
+            const container = document.getElementById('manager-list-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const managers = getUniqueManagers();
+
+            if (managers.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:44px;height:44px;opacity:0.4;">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <p style="font-size:13px;font-weight:600;">No Trade Managers yet</p>
+                        <span style="font-size:11px;max-width:85%;text-align:center;line-height:1.5;">Go to the <strong style="color:var(--accent-color);">Regions</strong> tab and click the <em style="color:#a78bfa;">+ Mgr</em> badge next to each region to assign a Trade Manager.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            managers.forEach(mgr => {
+                const color = managerColors[mgr] || '#a78bfa';
+                const assignedRegions = Object.entries(tradeManagers)
+                    .filter(([, name]) => name === mgr)
+                    .map(([reg]) => reg)
+                    .sort();
+
+                const card = document.createElement('div');
+                card.className = `manager-card ${activeManagerName === mgr ? 'selected' : ''}`;
+
+                const initials = mgr.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+
+                const chipsHtml = assignedRegions.map(reg => {
+                    const rColor = regionColors[reg] || '#888';
+                    return `<span class="manager-region-chip" style="color:${rColor};border-color:${rColor}40;background:${rColor}18;" title="${reg}">${reg}</span>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="manager-card-header">
+                        <div class="manager-avatar" style="background:linear-gradient(135deg,${color},${color}99);">${initials}</div>
+                        <div style="flex:1;min-width:0;">
+                            <div class="manager-name-txt">${mgr}</div>
+                            <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${assignedRegions.length} trade region${assignedRegions.length !== 1 ? 's' : ''}</div>
+                        </div>
+                    </div>
+                    <div class="manager-regions-list">${chipsHtml || '<span style="font-size:11px;color:var(--text-secondary);font-style:italic;">No regions assigned</span>'}</div>
+                `;
+
+                card.addEventListener('click', () => selectTradeManager(mgr));
+                container.appendChild(card);
+            });
+        }
+
+        function selectTradeManager(mgrName) {
+            if (activeManagerName === mgrName) {
+                // toggle off
+                activeManagerName = null;
+                updateManagerHighlight();
+                renderTradeManagerTab();
+                return;
+            }
+            activeManagerName = mgrName;
+            // Turn off All mode if on
+            if (showAllManagersMode) {
+                showAllManagersMode = false;
+                const allBtn = document.getElementById('btn-all-managers');
+                if (allBtn) allBtn.classList.remove('active');
+                clearManagerLabels();
+            }
+            updateManagerHighlight();
+            renderTradeManagerTab();
+        }
+
+        function updateManagerHighlight() {
+            // Clear existing polygon layers and any previous labels
+            Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
+            clearManagerLabels();
+
+            if (activeManagerName) {
+                const myRegions = Object.entries(tradeManagers)
+                    .filter(([, name]) => name === activeManagerName)
+                    .map(([reg]) => reg);
+                const mgrColor = managerColors[activeManagerName] || '#a78bfa';
+
+                // Show manager's regions prominently
+                myRegions.forEach(reg => {
+                    const poly = polylinesMap[reg];
+                    if (poly) {
+                        poly.setStyle({ fillColor: mgrColor, color: mgrColor, fillOpacity: 0.22, opacity: 0.9, weight: 3, dashArray: null });
+                        poly.addTo(map);
+                    }
+                });
+
+                // Compute combined bounds & top-center position of all assigned regions
+                const allMgrPorts = PORTS_DATA.filter(p => myRegions.includes(p.region) && p.lat !== null && p.lng !== null);
+                if (allMgrPorts.length > 0) {
+                    let maxLat = -90;
+                    let sumLat = 0, sumLng = 0;
+                    allMgrPorts.forEach(p => {
+                        if (p.lat > maxLat) maxLat = p.lat;
+                        sumLat += p.lat;
+                        sumLng += p.lng;
+                    });
+                    const centerLng = sumLng / allMgrPorts.length;
+                    // Position label slightly above the northernmost latitude of the combined regions
+                    const topCenterLat = maxLat + 1.2;
+
+                    const regionChipsText = myRegions.join(' • ');
+
+                    // Clean, borderless, text-focused Trade Manager Label (No icons, no clipping)
+                    const labelHtml = `
+                        <div style="
+                            transform: translate(-50%, -100%);
+                            white-space: nowrap;
+                            pointer-events: none;
+                            text-align: center;
+                            font-family: 'Outfit', sans-serif;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            gap: 4px;
+                            width: max-content;
+                        ">
+                            <div style="
+                                font-size: 24px;
+                                font-weight: 800;
+                                color: ${mgrColor};
+                                letter-spacing: 0.8px;
+                                text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 22px ${mgrColor}bb;
+                                line-height: 1.1;
+                            ">
+                                ${activeManagerName}
+                            </div>
+                            <div style="
+                                font-size: 12px;
+                                color: #f1f5f9;
+                                font-weight: 600;
+                                letter-spacing: 0.6px;
+                                background: rgba(11, 15, 25, 0.85);
+                                padding: 4px 12px;
+                                border-radius: 20px;
+                                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+                                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+                            ">
+                                ${regionChipsText}
+                            </div>
+                        </div>
+                    `;
+
+                    const icon = L.divIcon({
+                        className: 'mgr-map-label',
+                        html: labelHtml,
+                        iconSize: null,
+                        iconAnchor: [0, 0]
+                    });
+
+                    const lbl = L.marker([topCenterLat, centerLng], { icon, zIndexOffset: 1000, interactive: false }).addTo(map);
+                    managerMapLabels.push(lbl);
+                }
+
+                // Color / dim markers
+                PORTS_DATA.forEach(port => {
+                    const marker = markerMap[port.code];
+                    if (!marker) return;
+                    if (myRegions.includes(port.region)) {
+                        marker.setStyle({ fillColor: mgrColor, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
+                    } else {
+                        marker.setStyle({ fillColor: regionColors[port.region], opacity: 0.12, fillOpacity: 0.08, radius: 4 });
+                    }
+                });
+
+                // Fly to bounds of manager's regions
+                if (allMgrPorts.length > 0) {
+                    const latLngs = allMgrPorts.map(p => L.latLng(p.lat, p.lng));
+                    const bounds = L.latLngBounds(latLngs);
+                    map.flyToBounds(bounds, { padding: [80, 80], maxZoom: 7, duration: 1.2 });
+                }
+            } else {
+                updateRegionLayers();
+                dimUnselectedRegionMarkers();
+            }
+        }
+
+        function clearManagerLabels() {
+            managerMapLabels.forEach(lbl => map.removeLayer(lbl));
+            managerMapLabels = [];
+        }
+
+        function showAllManagersOnMap() {
+            clearManagerLabels();
+            Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
+
+            if (!showAllManagersMode) {
+                updateRegionLayers();
+                dimUnselectedRegionMarkers();
+                return;
+            }
+
+            assignManagerColors();
+
+            Object.keys(polylinesMap).forEach(reg => {
+                const mgrForReg = tradeManagers[reg];
+                const color = mgrForReg ? (managerColors[mgrForReg] || regionColors[reg]) : regionColors[reg];
+                const poly = polylinesMap[reg];
+                poly.setStyle({ fillColor: color, color: color, fillOpacity: 0.12, opacity: 0.5, weight: 1.5, dashArray: '5, 5' });
+                poly.addTo(map);
+
+                // Label at centroid
+                const ports = (regionGroups[reg] || []).filter(p => p.lat !== null && p.lng !== null);
+                if (ports.length > 0) {
+                    const sumLat = ports.reduce((a, p) => a + p.lat, 0);
+                    const sumLng = ports.reduce((a, p) => a + p.lng, 0);
+                    const centerLat = sumLat / ports.length;
+                    const centerLng = sumLng / ports.length;
+
+                    const labelHtml = `
+                        <div style="
+                            background: rgba(11,15,25,0.88);
+                            border: 1.5px solid ${color};
+                            border-radius: 7px;
+                            padding: 4px 9px;
+                            white-space: nowrap;
+                            box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+                            pointer-events: none;
+                            text-align: center;
+                        ">
+                            <div style="font-size:9px;font-weight:700;color:${color};letter-spacing:0.3px;">${reg}</div>
+                            ${mgrForReg ? `<div style="font-size:9px;color:#d1d5db;margin-top:1px;font-weight:600;">${mgrForReg}</div>` : ''}
+                        </div>
+                    `;
+
+                    const icon = L.divIcon({
+                        className: 'mgr-map-label',
+                        html: labelHtml,
+                        iconSize: null,
+                        iconAnchor: [0, 0]
+                    });
+
+                    const lbl = L.marker([centerLat, centerLng], { icon, zIndexOffset: 500, interactive: false }).addTo(map);
+                    managerMapLabels.push(lbl);
+                }
+            });
+
+            // Re-color all markers by manager
+            PORTS_DATA.forEach(port => {
+                const marker = markerMap[port.code];
+                if (!marker) return;
+                const mgrForPort = tradeManagers[port.region];
+                const color = mgrForPort ? (managerColors[mgrForPort] || regionColors[port.region]) : regionColors[port.region];
+                marker.setStyle({ fillColor: color, opacity: 0.8, fillOpacity: 0.7, radius: 5 });
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // Sales Team – Data Management & Map Visualization
+        // ═══════════════════════════════════════════════════════════
+
+        function initSalesTeams() {
+            const stored = localStorage.getItem('SALES_TEAMS_DATA');
+            if (stored) {
+                try { salesTeams = JSON.parse(stored); } catch(e) { salesTeams = {}; }
+            }
+        }
+
+        function saveSalesTeams() {
+            localStorage.setItem('SALES_TEAMS_DATA', JSON.stringify(salesTeams));
+        }
+
+        function toggleSalesTeam(regionName) {
+            const curr = salesTeams[regionName];
+            let nextTeam = null;
+            if (!curr) {
+                nextTeam = 'Sales 1';
+                salesTeams[regionName] = 'Sales 1';
+            } else if (curr === 'Sales 1') {
+                nextTeam = 'Sales 2';
+                salesTeams[regionName] = 'Sales 2';
+            } else {
+                delete salesTeams[regionName];
+            }
+            saveSalesTeams();
+            renderSidebarUI();
+            if (nextTeam) {
+                selectSalesTeam(nextTeam);
+            } else {
+                if (document.getElementById('panel-sales').classList.contains('active')) {
+                    renderSalesTab();
+                }
+                if (activeSalesTeam) {
+                    updateSalesHighlight();
+                }
+            }
+        }
+
+        function clearSalesLabels() {
+            salesMapLabels.forEach(lbl => map.removeLayer(lbl));
+            salesMapLabels = [];
+        }
+
+        function renderSalesTab() {
+            const container = document.getElementById('sales-list-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const teams = ['Sales 1', 'Sales 2'];
+
+            teams.forEach(team => {
+                const isSales1 = team === 'Sales 1';
+                const color = isSales1 ? '#10b981' : '#0284c7';
+                const titleColorClass = isSales1 ? 'sales-1-title' : 'sales-2-title';
+                const cardClass = isSales1 ? 'sales-1-card' : 'sales-2-card';
+
+                const assignedRegions = Object.entries(salesTeams)
+                    .filter(([, t]) => t === team)
+                    .map(([reg]) => reg)
+                    .sort();
+
+                const totalPorts = assignedRegions.reduce((sum, reg) => sum + (regionGroups[reg] ? regionGroups[reg].length : 0), 0);
+
+                const card = document.createElement('div');
+                card.className = `sales-card ${cardClass} ${activeSalesTeam === team ? 'selected' : ''}`;
+
+                const chipsHtml = assignedRegions.map(reg => {
+                    const rColor = regionColors[reg] || '#888';
+                    return `<span class="manager-region-chip" style="color:${rColor};border-color:${rColor}40;background:${rColor}18;" title="${reg}">${reg}</span>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="sales-card-header">
+                        <div class="sales-team-title ${titleColorClass}">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            ${team}
+                        </div>
+                        <span class="region-count-badge" style="font-size:11.5px;padding:3px 10px;">${assignedRegions.length} regions (${totalPorts} ports)</span>
+                    </div>
+                    <div class="manager-regions-list" style="padding:0;">
+                        ${chipsHtml || '<span style="font-size:11.5px;color:var(--text-secondary);font-style:italic;">No regions assigned yet. Click "+ Sales" on any region in the Regions tab to assign.</span>'}
+                    </div>
+                `;
+
+                card.addEventListener('click', () => selectSalesTeam(team));
+                container.appendChild(card);
+            });
+        }
+
+        function selectSalesTeam(teamName) {
+            if (activeSalesTeam === teamName) {
+                // Toggle off
+                activeSalesTeam = null;
+                updateSalesHighlight();
+                renderSalesTab();
+                return;
+            }
+            activeSalesTeam = teamName;
+            // Clear Trade Manager active selections & all mode
+            activeManagerName = null;
+            if (showAllManagersMode) {
+                showAllManagersMode = false;
+                const allBtn = document.getElementById('btn-all-managers');
+                if (allBtn) allBtn.classList.remove('active');
+            }
+            clearManagerLabels();
+            updateSalesHighlight();
+            renderSalesTab();
+        }
+
+        function updateSalesHighlight() {
+            Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
+            clearManagerLabels();
+            clearSalesLabels();
+
+            if (activeSalesTeam) {
+                const myRegions = Object.entries(salesTeams)
+                    .filter(([, team]) => team === activeSalesTeam)
+                    .map(([reg]) => reg);
+
+                const teamColor = activeSalesTeam === 'Sales 1' ? '#10b981' : '#38bdf8';
+
+                // Show team's regions prominently
+                myRegions.forEach(reg => {
+                    const poly = polylinesMap[reg];
+                    if (poly) {
+                        poly.setStyle({ fillColor: teamColor, color: teamColor, fillOpacity: 0.24, opacity: 0.9, weight: 3, dashArray: null });
+                        poly.addTo(map);
+                    }
+                });
+
+                // Compute combined bounds & top-center position of all assigned regions
+                const allTeamPorts = PORTS_DATA.filter(p => myRegions.includes(p.region) && p.lat !== null && p.lng !== null);
+                if (allTeamPorts.length > 0) {
+                    let maxLat = -90;
+                    let sumLat = 0, sumLng = 0;
+                    allTeamPorts.forEach(p => {
+                        if (p.lat > maxLat) maxLat = p.lat;
+                        sumLat += p.lat;
+                        sumLng += p.lng;
+                    });
+                    const centerLng = sumLng / allTeamPorts.length;
+                    const topCenterLat = maxLat + 1.2;
+
+                    const regionChipsText = myRegions.join(' • ');
+
+                    // Large, text-focused Sales Team Label at Top-Center
+                    const labelHtml = `
+                        <div style="
+                            transform: translate(-50%, -100%);
+                            white-space: nowrap;
+                            pointer-events: none;
+                            text-align: center;
+                            font-family: 'Outfit', sans-serif;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            gap: 4px;
+                            width: max-content;
+                        ">
+                            <div style="
+                                font-size: 26px;
+                                font-weight: 900;
+                                color: ${teamColor};
+                                letter-spacing: 1px;
+                                text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 25px ${teamColor}cc;
+                                line-height: 1.1;
+                            ">
+                                ${activeSalesTeam}
+                            </div>
+                            <div style="
+                                font-size: 12px;
+                                color: #f1f5f9;
+                                font-weight: 600;
+                                letter-spacing: 0.6px;
+                                background: rgba(11, 15, 25, 0.88);
+                                padding: 4px 14px;
+                                border-radius: 20px;
+                                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+                                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+                            ">
+                                ${regionChipsText}
+                            </div>
+                        </div>
+                    `;
+
+                    const icon = L.divIcon({
+                        className: 'mgr-map-label',
+                        html: labelHtml,
+                        iconSize: null,
+                        iconAnchor: [0, 0]
+                    });
+
+                    const lbl = L.marker([topCenterLat, centerLng], { icon, zIndexOffset: 1000, interactive: false }).addTo(map);
+                    salesMapLabels.push(lbl);
+                }
+
+                // Color / dim markers
+                PORTS_DATA.forEach(port => {
+                    const marker = markerMap[port.code];
+                    if (!marker) return;
+                    if (myRegions.includes(port.region)) {
+                        marker.setStyle({ fillColor: teamColor, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
+                    } else {
+                        marker.setStyle({ fillColor: regionColors[port.region], opacity: 0.12, fillOpacity: 0.08, radius: 4 });
+                    }
+                });
+
+                // Fly to bounds
+                if (allTeamPorts.length > 0) {
+                    const latLngs = allTeamPorts.map(p => L.latLng(p.lat, p.lng));
+                    const bounds = L.latLngBounds(latLngs);
+                    map.flyToBounds(bounds, { padding: [80, 80], maxZoom: 7, duration: 1.2 });
+                }
+            } else {
+                updateRegionLayers();
+                dimUnselectedRegionMarkers();
             }
         }
 
@@ -2108,14 +2947,26 @@
 
         // Switch Sidebar Panels
         function switchTab(tab) {
-            document.getElementById('tab-regions-btn').classList.remove('active');
-            document.getElementById('tab-detail-btn').classList.remove('active');
-            document.getElementById('panel-regions').classList.remove('active');
-            document.getElementById('panel-detail').classList.remove('active');
+            ['tab-regions-btn','tab-detail-btn','tab-mgr-btn','tab-sales-btn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('active');
+            });
+            ['panel-regions','panel-detail','panel-mgr','panel-sales'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('active');
+            });
 
             if (tab === 'regions') {
                 document.getElementById('tab-regions-btn').classList.add('active');
                 document.getElementById('panel-regions').classList.add('active');
+            } else if (tab === 'mgr') {
+                document.getElementById('tab-mgr-btn').classList.add('active');
+                document.getElementById('panel-mgr').classList.add('active');
+                renderTradeManagerTab();
+            } else if (tab === 'sales') {
+                document.getElementById('tab-sales-btn').classList.add('active');
+                document.getElementById('panel-sales').classList.add('active');
+                renderSalesTab();
             } else {
                 document.getElementById('tab-detail-btn').classList.add('active');
                 document.getElementById('panel-detail').classList.add('active');
@@ -2187,6 +3038,20 @@
             showActiveRegionHighlightMode = !showActiveRegionHighlightMode;
             this.classList.toggle('active', showActiveRegionHighlightMode);
             updateRegionLayers();
+        };
+
+        document.getElementById('btn-all-managers').onclick = function () {
+            showAllManagersMode = !showAllManagersMode;
+            activeManagerName = null;
+            this.classList.toggle('active', showAllManagersMode);
+            assignManagerColors();
+            if (!showAllManagersMode) {
+                clearManagerLabels();
+                updateRegionLayers();
+                dimUnselectedRegionMarkers();
+            } else {
+                showAllManagersOnMap();
+            }
         };
 
         // -------------------------------------------------------------
@@ -2350,9 +3215,13 @@
         document.getElementById('btn-deselect-all').onclick = function () {
             activeRegion = null;
             selectedPort = null;
+            activeSalesTeam = null;
+            activeManagerName = null;
 
             // Clear route visual assets
             clearServiceCurves();
+            clearManagerLabels();
+            clearSalesLabels();
             if (currentPulsarIcon) {
                 map.removeLayer(currentPulsarIcon);
                 currentPulsarIcon = null;
@@ -2378,6 +3247,8 @@
         // App Bootstrapping
         window.onload = () => {
             initServices();
+            initTradeManagers();
+            initSalesTeams();
             initRegions();
             initMap();
             renderSidebarUI();
