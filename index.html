@@ -1313,35 +1313,42 @@
             user-select: none;
             line-height: 1.5;
         }
+
         .sales-badge.unset {
-            background: rgba(255,255,255,0.03);
+            background: rgba(255, 255, 255, 0.03);
             color: var(--text-secondary);
-            border: 1px solid rgba(255,255,255,0.06);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             font-style: italic;
         }
+
         .sales-badge.unset:hover {
             background: rgba(16, 185, 129, 0.15);
             color: #34d399;
             border-color: rgba(16, 185, 129, 0.3);
         }
+
         .sales-badge.sales-1 {
             background: rgba(16, 185, 129, 0.18);
             color: #34d399;
             border: 1px solid rgba(16, 185, 129, 0.4);
         }
+
         .sales-badge.sales-1:hover {
             background: rgba(16, 185, 129, 0.3);
             box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
         }
+
         .sales-badge.sales-2 {
             background: rgba(56, 189, 248, 0.18);
             color: #38bdf8;
             border: 1px solid rgba(56, 189, 248, 0.4);
         }
+
         .sales-badge.sales-2:hover {
             background: rgba(56, 189, 248, 0.3);
             box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
         }
+
         .sales-card {
             background: var(--card-bg);
             border: 1px solid var(--panel-border);
@@ -1354,23 +1361,30 @@
             flex-direction: column;
             gap: 12px;
         }
+
         .sales-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
         }
-        .sales-card.sales-1-card:hover, .sales-card.sales-1-card.selected {
+
+        .sales-card.sales-1-card:hover,
+        .sales-card.sales-1-card.selected {
             border-color: #10b981;
             background: rgba(16, 185, 129, 0.08);
         }
-        .sales-card.sales-2-card:hover, .sales-card.sales-2-card.selected {
+
+        .sales-card.sales-2-card:hover,
+        .sales-card.sales-2-card.selected {
             border-color: #0284c7;
             background: rgba(2, 132, 199, 0.08);
         }
+
         .sales-card-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
+
         .sales-team-title {
             font-size: 16px;
             font-weight: 800;
@@ -1378,8 +1392,16 @@
             align-items: center;
             gap: 8px;
         }
-        .sales-1-title { color: #34d399; }
-        .sales-2-title { color: #38bdf8; }
+
+        .sales-1-title {
+            color: #34d399;
+        }
+
+        .sales-2-title {
+            color: #38bdf8;
+        }
+
+        /* ─── END ─── */
     </style>
 </head>
 
@@ -1502,6 +1524,15 @@
                                     West Coast (USWC)</span>
                             </div>
                             <div class="detail-row">
+                                <span class="detail-label">Trade Manager</span>
+                                <span class="detail-val" id="det-manager"
+                                    style="font-weight: 600; color: #a78bfa;">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Sales Team</span>
+                                <span class="detail-val" id="det-sales" style="font-weight: 600;">-</span>
+                            </div>
+                            <div class="detail-row">
                                 <span class="detail-label">Coordinates</span>
                                 <span class="detail-val" id="det-coords">33.74318, -118.2673</span>
                             </div>
@@ -1557,431 +1588,456 @@
                     <!-- Populated dynamically -->
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Services CRUD Manager Modal -->
-    <div class="modal-overlay" id="services-manager-modal">
-        <div class="modal-container">
-            <div class="modal-header">
-                <div class="modal-title">
-                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--accent-color)" stroke-width="2"
-                        fill="none" style="vertical-align: middle;">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                    &nbsp;Service Lineups Manager (Excel Viewer)
-                </div>
-                <button class="modal-close-btn" id="modal-close-btn">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="modal-left-list">
-                    <div class="modal-search">
-                        <input type="text" class="modal-search-input" id="modal-search-input"
-                            placeholder="Search service code or name...">
-                        <button class="modal-btn-add" id="modal-btn-add-service">
-                            <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="3"
-                                fill="none">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
+            <!-- Services CRUD Manager Modal -->
+            <div class="modal-overlay" id="services-manager-modal">
+                <div class="modal-container">
+                    <div class="modal-header">
+                        <div class="modal-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--accent-color)"
+                                stroke-width="2" fill="none" style="vertical-align: middle;">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
                             </svg>
-                            Add
-                        </button>
+                            &nbsp;Service Lineups Manager (Excel Viewer)
+                        </div>
+                        <button class="modal-close-btn" id="modal-close-btn">&times;</button>
                     </div>
-                    <div class="modal-list-scroll" id="modal-services-list">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-                <div class="modal-right-form">
-                    <div id="service-form-empty-state" class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            style="width:40px; height:40px; margin-bottom:8px;">
-                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"></path>
-                        </svg>
-                        <p style="font-size:14px; font-weight:600;">Select a service to view details or edit</p>
-                        <span style="font-size:11px; max-width: 80%;">You can modify name, direction, terminal, tally,
-                            lashing, and port rotation. Changes are hot-reloaded automatically.</span>
-                    </div>
-
-                    <div id="service-form" style="display: none; height: 100%; flex-direction: column;">
-                        <input type="hidden" id="form-service-index">
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label">Service Name</label>
-                                <input type="text" class="form-input" id="form-service-name"
-                                    placeholder="e.g. ALBATROS SERVICE">
+                    <div class="modal-body">
+                        <div class="modal-left-list">
+                            <div class="modal-search">
+                                <input type="text" class="modal-search-input" id="modal-search-input"
+                                    placeholder="Search service code or name...">
+                                <button class="modal-btn-add" id="modal-btn-add-service">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor"
+                                        stroke-width="3" fill="none">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Add
+                                </button>
                             </div>
-                            <div class="form-group" style="max-width: 160px;">
-                                <label class="form-label">Code / String</label>
-                                <input type="text" class="form-input" id="form-service-code" placeholder="e.g. NWC MED">
+                            <div class="modal-list-scroll" id="modal-services-list">
+                                <!-- Populated dynamically -->
                             </div>
                         </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label">Terminal</label>
-                                <input type="text" class="form-input" id="form-service-terminal"
-                                    placeholder="e.g. GWCT">
+                        <div class="modal-right-form">
+                            <div id="service-form-empty-state" class="empty-state">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    style="width:40px; height:40px; margin-bottom:8px;">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"></path>
+                                </svg>
+                                <p style="font-size:14px; font-weight:600;">Select a service to view details or edit</p>
+                                <span style="font-size:11px; max-width: 80%;">You can modify name, direction, terminal,
+                                    tally,
+                                    lashing, and port rotation. Changes are hot-reloaded automatically.</span>
                             </div>
-                            <div class="form-group" style="max-width: 160px;">
-                                <label class="form-label">Direction</label>
-                                <input type="text" class="form-input" id="form-service-direction" placeholder="e.g. W">
-                            </div>
-                        </div>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label">Tally (J 열)</label>
-                                <input type="text" class="form-input" id="form-service-tally"
-                                    placeholder="e.g. PAN OCEAN">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Lashing (K 열)</label>
-                                <input type="text" class="form-input" id="form-service-lashing" placeholder="e.g. 남양항운">
-                            </div>
-                        </div>
+                            <div id="service-form" style="display: none; height: 100%; flex-direction: column;">
+                                <input type="hidden" id="form-service-index">
 
-                        <div class="form-group" style="flex:1; display:flex; flex-direction:column; min-height:120px;">
-                            <label class="form-label">Port Rotation (Sequential, Comma separated)</label>
-                            <textarea class="form-textarea" id="form-service-ports"
-                                placeholder="e.g. CNTXG, CNDLC, KRKAN, CNNGB, KRPUS"
-                                style="flex:1; font-family: monospace; font-size:12px;"></textarea>
-                            <span style="font-size: 11px; color: var(--text-secondary); margin-top: 5px;">
-                                Use standard 5-letter port codes (uppercase) separated by commas. Port order matches the
-                                route curve line.
-                            </span>
-                        </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Service Name</label>
+                                        <input type="text" class="form-input" id="form-service-name"
+                                            placeholder="e.g. ALBATROS SERVICE">
+                                    </div>
+                                    <div class="form-group" style="max-width: 160px;">
+                                        <label class="form-label">Code / String</label>
+                                        <input type="text" class="form-input" id="form-service-code"
+                                            placeholder="e.g. NWC MED">
+                                    </div>
+                                </div>
 
-                        <div class="form-actions">
-                            <button class="btn-danger" id="form-btn-delete" style="margin-right: auto;">Delete
-                                Service</button>
-                            <button class="btn-primary" id="form-btn-save">Save changes</button>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Terminal</label>
+                                        <input type="text" class="form-input" id="form-service-terminal"
+                                            placeholder="e.g. GWCT">
+                                    </div>
+                                    <div class="form-group" style="max-width: 160px;">
+                                        <label class="form-label">Direction</label>
+                                        <input type="text" class="form-input" id="form-service-direction"
+                                            placeholder="e.g. W">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Tally (J 열)</label>
+                                        <input type="text" class="form-input" id="form-service-tally"
+                                            placeholder="e.g. PAN OCEAN">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Lashing (K 열)</label>
+                                        <input type="text" class="form-input" id="form-service-lashing"
+                                            placeholder="e.g. 남양항운">
+                                    </div>
+                                </div>
+
+                                <div class="form-group"
+                                    style="flex:1; display:flex; flex-direction:column; min-height:120px;">
+                                    <label class="form-label">Port Rotation (Sequential, Comma separated)</label>
+                                    <textarea class="form-textarea" id="form-service-ports"
+                                        placeholder="e.g. CNTXG, CNDLC, KRKAN, CNNGB, KRPUS"
+                                        style="flex:1; font-family: monospace; font-size:12px;"></textarea>
+                                    <span style="font-size: 11px; color: var(--text-secondary); margin-top: 5px;">
+                                        Use standard 5-letter port codes (uppercase) separated by commas. Port order
+                                        matches the
+                                        route curve line.
+                                    </span>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button class="btn-danger" id="form-btn-delete" style="margin-right: auto;">Delete
+                                        Service</button>
+                                    <button class="btn-primary" id="form-btn-save">Save changes</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+            <!-- Leaflet JS -->
+            <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+                integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-    <!-- Ports Data File -->
-    <script src="ports.js"></script>
-    <!-- Services Data File -->
-    <script src="services_data.js"></script>
+            <!-- Ports Data File -->
+            <script src="ports.js"></script>
+            <!-- Services Data File -->
+            <script src="services_data.js"></script>
 
-    <!-- App Logic Script -->
-    <script>
-        // Store leaflet marker reference, boundary overlays and colors
-        let map;
-        const regionColors = {};
-        const regionGroups = {}; // RegionName -> array of port data
-        const markerMap = {}; // PortCode -> L.circleMarker
-        const polylinesMap = {}; // RegionName -> L.polygon (convex hull)
+            <!-- App Logic Script -->
+            <script>
+                // Store leaflet marker reference, boundary overlays and colors
+                let map;
+                const regionColors = {};
+                const regionGroups = {}; // RegionName -> array of port data
+                const markerMap = {}; // PortCode -> L.circleMarker
+                const polylinesMap = {}; // RegionName -> L.polygon (convex hull)
 
-        let SERVICES_DATA = [];
-        let activeServiceCurves = []; // Store drawn route paths
+                let SERVICES_DATA = [];
+                let activeServiceCurves = []; // Store drawn route paths
 
-        let activeRegion = null;
-        let selectedPort = null;
-        let showAllRegionsMode = false;
-        let showActiveRegionHighlightMode = true;
+                let activeRegion = null;
+                let selectedPort = null;
+                let showAllRegionsMode = false;
+                let showActiveRegionHighlightMode = true;
 
-        // Trade Manager state
-        let tradeManagers = {};       // { regionName: managerName }
-        let managerColors = {};       // { managerName: hsl color }
-        let activeManagerName = null; // currently selected manager in Trade Mgr tab
-        let showAllManagersMode = false;
-        let managerMapLabels = [];    // L.marker array for map labels
+                // Trade Manager state
+                let tradeManagers = {};       // { regionName: managerName }
+                let managerColors = {};       // { managerName: hsl color }
+                let activeManagerName = null; // currently selected manager in Trade Mgr tab
+                let showAllManagersMode = false;
+                let managerMapLabels = [];    // L.marker array for map labels
 
-        // Sales Team state
-        let salesTeams = {};          // { regionName: "Sales 1" | "Sales 2" }
-        let activeSalesTeam = null;   // "Sales 1" or "Sales 2"
-        let salesMapLabels = [];      // L.marker array for sales labels
+                // Sales Team state
+                let salesTeams = {};          // { regionName: "Sales 1" | "Sales 2" }
+                let activeSalesTeam = null;   // "Sales 1" or "Sales 2"
+                let salesMapLabels = [];      // L.marker array for sales labels
 
-        // Populate regions and colors
-        function initRegions() {
-            // --- Pacific-center shift ---
-            // Shift all longitudes below -30° by +360 so the data occupies
-            // the range [-30, 330].  This puts Asia/Pacific in the left-center
-            // and the Americas on the right, matching what a Pacific-centered
-            // single-world map expects.
-            PORTS_DATA.forEach(port => {
-                if (port.lng !== null && port.lng < -30) {
-                    port.lng += 360;
-                }
-            });
-
-            // Find all unique regions in the dataset
-            PORTS_DATA.forEach(port => {
-                const reg = port.region;
-                if (!regionGroups[reg]) {
-                    regionGroups[reg] = [];
-                }
-                regionGroups[reg].push(port);
-            });
-
-            // Sorted regions array
-            const sortedRegions = Object.keys(regionGroups).sort();
-
-            // Assign colors dynamically using Golden Angle distribution
-            sortedRegions.forEach((reg, index) => {
-                const hue = (index * 137.5) % 360;
-                regionColors[reg] = `hsl(${hue}, 85%, 60%)`;
-            });
-
-            document.getElementById('stat-total-regions').innerText = sortedRegions.length;
-            document.getElementById('stat-total-ports').innerText = PORTS_DATA.length;
-        }
-
-        // Monotone Chain Algorithm for Convex Hull
-        function getConvexHull(points) {
-            if (points.length <= 1) return points;
-
-            const sorted = [...points].sort((a, b) => a.lng !== b.lng ? a.lng - b.lng : a.lat - b.lat);
-            const cross = (o, a, b) =>
-                (a.lng - o.lng) * (b.lat - o.lat) - (a.lat - o.lat) * (b.lng - o.lng);
-
-            const lower = [];
-            for (let i = 0; i < sorted.length; i++) {
-                while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], sorted[i]) <= 0)
-                    lower.pop();
-                lower.push(sorted[i]);
-            }
-            const upper = [];
-            for (let i = sorted.length - 1; i >= 0; i--) {
-                while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], sorted[i]) <= 0)
-                    upper.pop();
-                upper.push(sorted[i]);
-            }
-            lower.pop(); upper.pop();
-            return lower.concat(upper);
-        }
-
-        // No antimeridian adjustment needed – data is already in [-30, 330]
-        function getAdjustedPorts(ports) { return ports; }
-
-        function initMap() {
-            // Single-world Pacific-centered bounds: data is in [-30, 330]
-            // maxBounds locks the viewport to that range so the map never repeats.
-            const SW = L.latLng(-85, -30);
-            const NE = L.latLng(85, 330);
-            const worldBounds = L.latLngBounds(SW, NE);
-
-            map = L.map('map', {
-                center: [20, 150],   // Pacific centre (Japan ↔ USA)
-                zoom: 3,
-                zoomControl: false,
-                maxBounds: worldBounds,
-                maxBoundsViscosity: 1.0   // Hard lock – no elastic bounce outside
-            });
-
-            L.control.zoom({ position: 'topright' }).addTo(map);
-
-            // Tiles repeat by default; maxBounds above prevents the user
-            // from scrolling into a second copy.  Do NOT pass `bounds` here –
-            // that option clips tile *rendering* and causes the black strip.
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-                subdomains: 'abcd',
-                maxZoom: 19
-            }).addTo(map);
-
-            // Draw port markers – one per port, coordinates already shifted
-            PORTS_DATA.forEach(port => {
-                if (port.lat !== null && port.lng !== null) {
-                    const color = regionColors[port.region];
-
-                    const marker = L.circleMarker([port.lat, port.lng], {
-                        radius: 5,
-                        fillColor: color,
-                        color: '#0b0f19',
-                        weight: 1,
-                        opacity: 0.8,
-                        fillOpacity: 0.75,
-                        pane: 'markerPane'
+                // Populate regions and colors
+                function initRegions() {
+                    // --- Pacific-center shift ---
+                    // Shift all longitudes below -30° by +360 so the data occupies
+                    // the range [-30, 330].  This puts Asia/Pacific in the left-center
+                    // and the Americas on the right, matching what a Pacific-centered
+                    // single-world map expects.
+                    PORTS_DATA.forEach(port => {
+                        if (port.lng !== null && port.lng < -30) {
+                            port.lng += 360;
+                        }
                     });
 
-                    marker.on('click', () => selectPort(port));
-                    marker.on('mouseover', function () {
-                        this.openPopup();
-                        this.setStyle({ radius: 8, weight: 2, color: '#ffffff' });
-                    });
-                    marker.on('mouseout', function () {
-                        this.closePopup();
-                        this.setStyle({ radius: 5, weight: 1, color: '#0b0f19' });
+                    // Find all unique regions in the dataset
+                    PORTS_DATA.forEach(port => {
+                        const reg = port.region;
+                        if (!regionGroups[reg]) {
+                            regionGroups[reg] = [];
+                        }
+                        regionGroups[reg].push(port);
                     });
 
-                    const popupContent = `
-                        <div class="popup-h3">${port.name}</div>
-                        <div class="popup-p"><b>Code:</b> ${port.code}</div>
-                        <div class="popup-p"><b>Country:</b> ${port.country}</div>
-                        <div class="popup-p" style="color:${color}"><b>Region:</b> ${port.region}</div>
-                    `;
-                    marker.bindPopup(popupContent, { closeButton: false, offset: L.point(0, -5) });
-                    marker.addTo(map);
-                    markerMap[port.code] = marker;
+                    // Sorted regions array
+                    const sortedRegions = Object.keys(regionGroups).sort();
+
+                    // Assign colors dynamically using Golden Angle distribution
+                    sortedRegions.forEach((reg, index) => {
+                        const hue = (index * 137.5) % 360;
+                        regionColors[reg] = `hsl(${hue}, 85%, 60%)`;
+                    });
+
+                    document.getElementById('stat-total-regions').innerText = sortedRegions.length;
+                    document.getElementById('stat-total-ports').innerText = PORTS_DATA.length;
                 }
-            });
 
-            // Pre-calculate Convex Hulls for all regions
-            Object.keys(regionGroups).forEach(regName => {
-                let ports = regionGroups[regName].filter(p => p.lat !== null && p.lng !== null);
-                const color = regionColors[regName];
+                // Monotone Chain Algorithm for Convex Hull
+                function getConvexHull(points) {
+                    if (points.length <= 1) return points;
 
-                if (ports.length >= 3) {
-                    const hullPoints = getConvexHull(ports);
-                    const latLngs = hullPoints.map(p => [p.lat, p.lng]);
+                    const sorted = [...points].sort((a, b) => a.lng !== b.lng ? a.lng - b.lng : a.lat - b.lat);
+                    const cross = (o, a, b) =>
+                        (a.lng - o.lng) * (b.lat - o.lat) - (a.lat - o.lat) * (b.lng - o.lng);
 
-                    const poly = L.polygon(latLngs, {
-                        color, weight: 2, fillColor: color,
-                        fillOpacity: 0.05, opacity: 0.35, dashArray: '5, 5'
-                    });
-                    poly.on('click', () => selectRegion(regName, true, true));
-                    polylinesMap[regName] = poly;
-
-                } else if (ports.length > 0) {
-                    const points = ports.map(p => L.latLng(p.lat, p.lng));
-                    const center = L.latLngBounds(points).getCenter();
-
-                    const poly = L.circle(center, {
-                        radius: 150000, color, weight: 2, fillColor: color,
-                        fillOpacity: 0.05, opacity: 0.35, dashArray: '5, 5'
-                    });
-                    poly.on('click', () => selectRegion(regName, true, true));
-                    polylinesMap[regName] = poly;
+                    const lower = [];
+                    for (let i = 0; i < sorted.length; i++) {
+                        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], sorted[i]) <= 0)
+                            lower.pop();
+                        lower.push(sorted[i]);
+                    }
+                    const upper = [];
+                    for (let i = sorted.length - 1; i >= 0; i--) {
+                        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], sorted[i]) <= 0)
+                            upper.pop();
+                        upper.push(sorted[i]);
+                    }
+                    lower.pop(); upper.pop();
+                    return lower.concat(upper);
                 }
-            });
 
-            updateRegionLayers();
-        }
+                // No antimeridian adjustment needed – data is already in [-30, 330]
+                function getAdjustedPorts(ports) { return ports; }
 
-        // Control which polygon overlays are showing
-        function updateRegionLayers() {
-            Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
+                function initMap() {
+                    // Single-world Pacific-centered bounds: data is in [-30, 330]
+                    // maxBounds locks the viewport to that range so the map never repeats.
+                    const SW = L.latLng(-85, -30);
+                    const NE = L.latLng(85, 330);
+                    const worldBounds = L.latLngBounds(SW, NE);
 
-            if (showAllRegionsMode) {
-                Object.keys(polylinesMap).forEach(reg => {
-                    const poly = polylinesMap[reg];
-                    poly.setStyle({ fillOpacity: 0.06, opacity: 0.3, weight: 1.5, dashArray: '5, 5' });
-                    poly.addTo(map);
-                });
-            }
+                    map = L.map('map', {
+                        center: [20, 150],   // Pacific centre (Japan ↔ USA)
+                        zoom: 3,
+                        zoomControl: false,
+                        maxBounds: worldBounds,
+                        maxBoundsViscosity: 1.0   // Hard lock – no elastic bounce outside
+                    });
 
-            if (activeRegion && showActiveRegionHighlightMode) {
-                const poly = polylinesMap[activeRegion];
-                if (poly) {
-                    poly.setStyle({ fillOpacity: 0.18, opacity: 0.9, weight: 3, dashArray: null });
-                    poly.addTo(map);
+                    L.control.zoom({ position: 'topright' }).addTo(map);
+
+                    // Tiles repeat by default; maxBounds above prevents the user
+                    // from scrolling into a second copy.  Do NOT pass `bounds` here –
+                    // that option clips tile *rendering* and causes the black strip.
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                        subdomains: 'abcd',
+                        maxZoom: 19
+                    }).addTo(map);
+
+                    function getPortPopupContent(port) {
+                        const color = regionColors[port.region] || '#00d2ff';
+                        const mgr = tradeManagers[port.region] || 'Unassigned';
+                        const sales = salesTeams[port.region] || 'Unassigned';
+
+                        let mgrColor = (mgr && mgr !== 'Unassigned') ? '#a78bfa' : '#94a3b8';
+                        let salesColor = '#94a3b8';
+                        if (sales === 'Sales 1') salesColor = '#34d399';
+                        else if (sales === 'Sales 2') salesColor = '#38bdf8';
+
+                        return `
+                    <div class="popup-h3">${port.name}</div>
+                    <div class="popup-p"><b>Code:</b> ${port.code}</div>
+                    <div class="popup-p"><b>Country:</b> ${port.country}</div>
+                    <div class="popup-p" style="color:${color}"><b>Region:</b> ${port.region}</div>
+                    <div class="popup-p"><b>Trade Manager:</b> <span style="color:${mgrColor}">${mgr}</span></div>
+                    <div class="popup-p"><b>Sales Team:</b> <span style="color:${salesColor}">${sales}</span></div>
+                `;
+                    }
+
+                    // Draw port markers – one per port, coordinates already shifted
+                    PORTS_DATA.forEach(port => {
+                        if (port.lat !== null && port.lng !== null) {
+                            const color = regionColors[port.region];
+
+                            const marker = L.circleMarker([port.lat, port.lng], {
+                                radius: 5,
+                                fillColor: color,
+                                color: '#0b0f19',
+                                weight: 1,
+                                opacity: 0.8,
+                                fillOpacity: 0.75,
+                                pane: 'markerPane'
+                            });
+
+                            marker.on('click', () => selectPort(port));
+                            marker.on('mouseover', function () {
+                                this.setPopupContent(getPortPopupContent(port));
+                                this.openPopup();
+                                this.setStyle({ radius: 8, weight: 2, color: '#ffffff' });
+                                showTradeReportOverlay(port.region);
+                            });
+                            marker.on('mouseout', function () {
+                                this.closePopup();
+                                this.setStyle({ radius: 5, weight: 1, color: '#0b0f19' });
+                                hideTradeReportOverlay();
+                            });
+
+                            marker.bindPopup(getPortPopupContent(port), { closeButton: false, offset: L.point(0, -5) });
+                            marker.addTo(map);
+                            markerMap[port.code] = marker;
+                        }
+                    });
+
+                    // Pre-calculate Convex Hulls for all regions
+                    Object.keys(regionGroups).forEach(regName => {
+                        let ports = regionGroups[regName].filter(p => p.lat !== null && p.lng !== null);
+                        const color = regionColors[regName];
+
+                        if (ports.length >= 3) {
+                            const hullPoints = getConvexHull(ports);
+                            const latLngs = hullPoints.map(p => [p.lat, p.lng]);
+
+                            const poly = L.polygon(latLngs, {
+                                color, weight: 2, fillColor: color,
+                                fillOpacity: 0.05, opacity: 0.35, dashArray: '5, 5'
+                            });
+                            poly.on('click', () => selectRegion(regName, true, true));
+                            poly.on('mouseover', () => showTradeReportOverlay(regName));
+                            poly.on('mouseout', () => hideTradeReportOverlay());
+                            polylinesMap[regName] = poly;
+
+                        } else if (ports.length > 0) {
+                            const points = ports.map(p => L.latLng(p.lat, p.lng));
+                            const center = L.latLngBounds(points).getCenter();
+
+                            const poly = L.circle(center, {
+                                radius: 150000, color, weight: 2, fillColor: color,
+                                fillOpacity: 0.05, opacity: 0.35, dashArray: '5, 5'
+                            });
+                            poly.on('click', () => selectRegion(regName, true, true));
+                            poly.on('mouseover', () => showTradeReportOverlay(regName));
+                            poly.on('mouseout', () => hideTradeReportOverlay());
+                            polylinesMap[regName] = poly;
+                        }
+                    });
+
+                    updateRegionLayers();
                 }
-            }
-        }
 
-        // Per-region sort state: { [regName]: { field: 'code'|'name', asc: bool } }
-        const regionSortState = {};
+                // Control which polygon overlays are showing
+                function updateRegionLayers() {
+                    Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
 
-        // Build the sorted port row list for a region drawer
-        function buildPortRows(reg, drawerInner) {
-            const state = regionSortState[reg] || { field: 'code', asc: true };
-            const ports = [...regionGroups[reg]].sort((a, b) => {
-                let va = (a[state.field] || '').toString().trim().toUpperCase();
-                let vb = (b[state.field] || '').toString().trim().toUpperCase();
-                if (va < vb) return state.asc ? -1 : 1;
-                if (va > vb) return state.asc ? 1 : -1;
-                return 0;
-            });
+                    if (showAllRegionsMode) {
+                        Object.keys(polylinesMap).forEach(reg => {
+                            const poly = polylinesMap[reg];
+                            poly.setStyle({ fillOpacity: 0.06, opacity: 0.3, weight: 1.5, dashArray: '5, 5' });
+                            poly.addTo(map);
+                        });
+                    }
 
-            // Update header arrow indicators
-            const thCode = drawerInner.querySelector('.th-code');
-            const thName = drawerInner.querySelector('.th-name');
-            thCode.classList.toggle('sort-active', state.field === 'code');
-            thName.classList.toggle('sort-active', state.field === 'name');
-            thCode.querySelector('.sort-icon').textContent = state.field === 'code' ? (state.asc ? '▲' : '▼') : '↕';
-            thName.querySelector('.sort-icon').textContent = state.field === 'name' ? (state.asc ? '▲' : '▼') : '↕';
+                    if (activeRegion && showActiveRegionHighlightMode) {
+                        const poly = polylinesMap[activeRegion];
+                        if (poly) {
+                            poly.setStyle({ fillOpacity: 0.18, opacity: 0.9, weight: 3, dashArray: null });
+                            poly.addTo(map);
+                        }
+                    }
+                }
 
-            // Clear existing rows (keep header)
-            drawerInner.querySelectorAll('.port-row-item').forEach(el => el.remove());
+                // Per-region sort state: { [regName]: { field: 'code'|'name', asc: bool } }
+                const regionSortState = {};
 
-            ports.forEach(port => {
-                const row = document.createElement('div');
-                const isSel = selectedPort && selectedPort.code === port.code;
-                row.className = `port-row-item ${isSel ? 'selected' : ''}`;
-                row.style.flexDirection = 'column';
-                row.style.alignItems = 'flex-start';
-                row.dataset.portCode = port.code;
-                row.onclick = (e) => {
-                    e.stopPropagation();
-                    drawerInner.querySelectorAll('.port-row-item').forEach(el => el.classList.remove('selected'));
-                    row.classList.add('selected');
-                    selectPort(port, false);
-                };
-                row.innerHTML = `
+                // Build the sorted port row list for a region drawer
+                function buildPortRows(reg, drawerInner) {
+                    const state = regionSortState[reg] || { field: 'code', asc: true };
+                    const ports = [...regionGroups[reg]].sort((a, b) => {
+                        let va = (a[state.field] || '').toString().trim().toUpperCase();
+                        let vb = (b[state.field] || '').toString().trim().toUpperCase();
+                        if (va < vb) return state.asc ? -1 : 1;
+                        if (va > vb) return state.asc ? 1 : -1;
+                        return 0;
+                    });
+
+                    // Update header arrow indicators
+                    const thCode = drawerInner.querySelector('.th-code');
+                    const thName = drawerInner.querySelector('.th-name');
+                    thCode.classList.toggle('sort-active', state.field === 'code');
+                    thName.classList.toggle('sort-active', state.field === 'name');
+                    thCode.querySelector('.sort-icon').textContent = state.field === 'code' ? (state.asc ? '▲' : '▼') : '↕';
+                    thName.querySelector('.sort-icon').textContent = state.field === 'name' ? (state.asc ? '▲' : '▼') : '↕';
+
+                    // Clear existing rows (keep header)
+                    drawerInner.querySelectorAll('.port-row-item').forEach(el => el.remove());
+
+                    ports.forEach(port => {
+                        const row = document.createElement('div');
+                        const isSel = selectedPort && selectedPort.code === port.code;
+                        row.className = `port-row-item ${isSel ? 'selected' : ''}`;
+                        row.style.flexDirection = 'column';
+                        row.style.alignItems = 'flex-start';
+                        row.dataset.portCode = port.code;
+                        row.onclick = (e) => {
+                            e.stopPropagation();
+                            drawerInner.querySelectorAll('.port-row-item').forEach(el => el.classList.remove('selected'));
+                            row.classList.add('selected');
+                            selectPort(port, false);
+                        };
+                        row.innerHTML = `
                     <div style="display:flex; align-items:center; width:100%;">
                         <span class="port-row-code">${port.code}</span>
                         <span class="port-row-name" title="${port.name}">${port.name}</span>
                     </div>
                 `;
 
-                // Append Dynamically generated service badges
-                const ptServices = SERVICES_DATA.filter(s => s.ports && s.ports.includes(port.code));
-                if (ptServices.length > 0) {
-                    const badgeRow = document.createElement('div');
-                    badgeRow.className = 'port-service-badges-list';
-                    ptServices.forEach(svc => {
-                        const isKR = port.code.toUpperCase().startsWith('KR');
-                        const badge = document.createElement('span');
-                        badge.className = `service-badge ${isKR ? 'kr-badge' : ''}`;
-                        const fullName = svc.service || svc.svc_code || 'N/A';
-                        badge.textContent = fullName.length > 25 ? fullName.slice(0, 24) + '…' : fullName;
-                        badge.title = `[${svc.svc_code}] ${svc.service}\nTally: ${svc.tally || 'N/A'} | Lashing: ${svc.lashing || 'N/A'}`;
-                        badge.onclick = (event) => {
-                            event.stopPropagation();
-                            drawServiceRoute(svc);
-                            drawerInner.querySelectorAll('.port-row-item').forEach(el => el.classList.remove('selected'));
-                            row.classList.add('selected');
-                            selectPort(port, false);
-                        };
-                        badgeRow.appendChild(badge);
+                        // Append Dynamically generated service badges
+                        const ptServices = SERVICES_DATA.filter(s => s.ports && s.ports.includes(port.code));
+                        if (ptServices.length > 0) {
+                            const badgeRow = document.createElement('div');
+                            badgeRow.className = 'port-service-badges-list';
+                            ptServices.forEach(svc => {
+                                const isKR = port.code.toUpperCase().startsWith('KR');
+                                const badge = document.createElement('span');
+                                badge.className = `service-badge ${isKR ? 'kr-badge' : ''}`;
+                                const fullName = svc.service || svc.svc_code || 'N/A';
+                                badge.textContent = fullName.length > 25 ? fullName.slice(0, 24) + '…' : fullName;
+                                badge.title = `[${svc.svc_code}] ${svc.service}\nTally: ${svc.tally || 'N/A'} | Lashing: ${svc.lashing || 'N/A'}\nTrade Manager: ${svc.trade_manager || 'N/A'} | Sales 1: ${svc.sales_1 || 'N/A'} | Sales 2: ${svc.sales_2 || 'N/A'}`;
+                                badge.onclick = (event) => {
+                                    event.stopPropagation();
+                                    drawServiceRoute(svc);
+                                    drawerInner.querySelectorAll('.port-row-item').forEach(el => el.classList.remove('selected'));
+                                    row.classList.add('selected');
+                                    selectPort(port, false);
+                                };
+                                badgeRow.appendChild(badge);
+                            });
+                            row.appendChild(badgeRow);
+                        }
+                        drawerInner.appendChild(row);
                     });
-                    row.appendChild(badgeRow);
                 }
-                drawerInner.appendChild(row);
-            });
-        }
 
-        // Render Legend and Sidebar region lists (accordion style)
-        function renderSidebarUI() {
-            const sortedRegions = Object.keys(regionGroups).sort();
-            const listContainer = document.getElementById('regions-list-container');
-            const legendContainer = document.getElementById('legend-items');
+                // Render Legend and Sidebar region lists (accordion style)
+                function renderSidebarUI() {
+                    const sortedRegions = Object.keys(regionGroups).sort();
+                    const listContainer = document.getElementById('regions-list-container');
+                    const legendContainer = document.getElementById('legend-items');
 
-            listContainer.innerHTML = '';
-            legendContainer.innerHTML = '';
+                    listContainer.innerHTML = '';
+                    legendContainer.innerHTML = '';
 
-            sortedRegions.forEach(reg => {
-                const color = regionColors[reg];
-                const count = regionGroups[reg].length;
-                const safeId = reg.replace(/\//g, '_').replace(/\+/g, '_').replace(/ /g, '_');
+                    sortedRegions.forEach(reg => {
+                        const color = regionColors[reg];
+                        const count = regionGroups[reg].length;
+                        const safeId = reg.replace(/\//g, '_').replace(/\+/g, '_').replace(/ /g, '_');
 
-                // === Accordion Card ===
-                const card = document.createElement('div');
-                card.className = 'region-card';
-                card.id = `rcard-${safeId}`;
+                        // === Accordion Card ===
+                        const card = document.createElement('div');
+                        card.className = 'region-card';
+                        card.id = `rcard-${safeId}`;
 
-                // Header row (click = toggle map + accordion)
-                const header = document.createElement('div');
-                header.className = 'region-card-header';
-                const mgrName = tradeManagers[reg] || '';
-                const salesTeam = salesTeams[reg] || '';
-                const salesBadgeClass = salesTeam === 'Sales 1' ? 'sales-1' : (salesTeam === 'Sales 2' ? 'sales-2' : 'unset');
-                header.innerHTML = `
+                        // Header row (click = toggle map + accordion)
+                        const header = document.createElement('div');
+                        header.className = 'region-card-header';
+                        const mgrName = tradeManagers[reg] || '';
+                        const salesTeam = salesTeams[reg] || '';
+                        const salesBadgeClass = salesTeam === 'Sales 1' ? 'sales-1' : (salesTeam === 'Sales 2' ? 'sales-2' : 'unset');
+                        header.innerHTML = `
                     <div class="region-info" style="min-width:0;flex:1;overflow:hidden;">
                         <span class="region-color-badge" style="background-color:${color}; color:${color};"></span>
                         <span class="region-name-txt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${reg}</span>
@@ -1995,29 +2051,32 @@
                         </svg>
                     </div>
                 `;
-                card.appendChild(header);
-                // Manager badge inline edit handler
-                header.querySelector('.manager-badge').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openManagerEditInline(e.currentTarget, reg);
-                });
-                // Sales badge cycle toggle handler (Unset -> Sales 1 -> Sales 2 -> Unset)
-                header.querySelector('.sales-badge').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    toggleSalesTeam(reg);
-                });
+                        card.appendChild(header);
 
-                // Drawer (hidden by default)
-                const drawer = document.createElement('div');
-                drawer.className = 'region-ports-drawer';
+                        header.addEventListener('mouseenter', () => showTradeReportOverlay(reg));
 
-                const drawerInner = document.createElement('div');
-                drawerInner.className = 'region-ports-drawer-inner';
+                        // Manager badge inline edit handler
+                        header.querySelector('.manager-badge').addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            openManagerEditInline(e.currentTarget, reg);
+                        });
+                        // Sales badge cycle toggle handler (Unset -> Sales 1 -> Sales 2 -> Unset)
+                        header.querySelector('.sales-badge').addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            toggleSalesTeam(reg);
+                        });
 
-                // Sort header
-                const sortHeader = document.createElement('div');
-                sortHeader.className = 'port-sort-header';
-                sortHeader.innerHTML = `
+                        // Drawer (hidden by default)
+                        const drawer = document.createElement('div');
+                        drawer.className = 'region-ports-drawer';
+
+                        const drawerInner = document.createElement('div');
+                        drawerInner.className = 'region-ports-drawer-inner';
+
+                        // Sort header
+                        const sortHeader = document.createElement('div');
+                        sortHeader.className = 'port-sort-header';
+                        sortHeader.innerHTML = `
                     <span class="port-sort-th th-code sort-active" style="flex:0 0 52px;">
                         Port Code <span class="sort-icon">▲</span>
                     </span>
@@ -2025,197 +2084,198 @@
                         Full Name <span class="sort-icon">↕</span>
                     </span>
                 `;
-                drawerInner.appendChild(sortHeader);
+                        drawerInner.appendChild(sortHeader);
 
-                // Sort click handlers
-                sortHeader.querySelector('.th-code').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const s = regionSortState[reg] || { field: 'code', asc: true };
-                    regionSortState[reg] = { field: 'code', asc: s.field === 'code' ? !s.asc : true };
-                    buildPortRows(reg, drawerInner);
-                });
-                sortHeader.querySelector('.th-name').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const s = regionSortState[reg] || { field: 'code', asc: true };
-                    regionSortState[reg] = { field: 'name', asc: s.field === 'name' ? !s.asc : true };
-                    buildPortRows(reg, drawerInner);
-                });
+                        // Sort click handlers
+                        sortHeader.querySelector('.th-code').addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const s = regionSortState[reg] || { field: 'code', asc: true };
+                            regionSortState[reg] = { field: 'code', asc: s.field === 'code' ? !s.asc : true };
+                            buildPortRows(reg, drawerInner);
+                        });
+                        sortHeader.querySelector('.th-name').addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const s = regionSortState[reg] || { field: 'code', asc: true };
+                            regionSortState[reg] = { field: 'name', asc: s.field === 'name' ? !s.asc : true };
+                            buildPortRows(reg, drawerInner);
+                        });
 
-                drawer.appendChild(drawerInner);
-                card.appendChild(drawer);
+                        drawer.appendChild(drawerInner);
+                        card.appendChild(drawer);
 
-                // Header click: open accordion + select map region
-                header.addEventListener('click', () => {
-                    const isOpen = card.classList.contains('open');
+                        // Header click: open accordion + select map region
+                        header.addEventListener('click', () => {
+                            const isOpen = card.classList.contains('open');
 
-                    if (isOpen) {
-                        // Toggle off
-                        selectRegion(reg);
-                    } else {
-                        // Select this region (which will also close others)
-                        if (activeRegion !== reg) {
+                            if (isOpen) {
+                                // Toggle off
+                                selectRegion(reg);
+                            } else {
+                                // Select this region (which will also close others)
+                                if (activeRegion !== reg) {
+                                    selectRegion(reg);
+                                }
+                                // Explicitly open the drawer
+                                if (!regionSortState[reg]) regionSortState[reg] = { field: 'code', asc: true };
+                                buildPortRows(reg, drawerInner);
+                                card.classList.add('open');
+                            }
+                        });
+
+                        listContainer.appendChild(card);
+
+                        // === Legend item ===
+                        const legendItem = document.createElement('div');
+                        legendItem.className = 'legend-row';
+                        legendItem.onclick = () => {
+                            const wasActive = (activeRegion === reg);
                             selectRegion(reg);
-                        }
-                        // Explicitly open the drawer
-                        if (!regionSortState[reg]) regionSortState[reg] = { field: 'code', asc: true };
-                        buildPortRows(reg, drawerInner);
-                        card.classList.add('open');
-                    }
-                });
-
-                listContainer.appendChild(card);
-
-                // === Legend item ===
-                const legendItem = document.createElement('div');
-                legendItem.className = 'legend-row';
-                legendItem.onclick = () => {
-                    const wasActive = (activeRegion === reg);
-                    selectRegion(reg);
-                    // Also open accordion if we just activated it
-                    if (!wasActive) {
-                        if (!regionSortState[reg]) regionSortState[reg] = { field: 'code', asc: true };
-                        buildPortRows(reg, drawerInner);
-                        card.classList.add('open');
-                        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                };
-                legendItem.innerHTML = `
+                            // Also open accordion if we just activated it
+                            if (!wasActive) {
+                                if (!regionSortState[reg]) regionSortState[reg] = { field: 'code', asc: true };
+                                buildPortRows(reg, drawerInner);
+                                card.classList.add('open');
+                                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            }
+                        };
+                        legendItem.innerHTML = `
                     <span class="legend-color-dot" style="background-color:${color};box-shadow:0 0 5px ${color};"></span>
                     <span class="legend-label">${reg} (${count})</span>
                 `;
-                legendContainer.appendChild(legendItem);
-            });
-        }
+                        legendContainer.appendChild(legendItem);
+                    });
+                }
 
-        // Handle Active Region Switching
-        function selectRegion(regionName, flyToRegion = true, fromMap = false) {
-            const safeId = `rcard-${regionName.replace(/\//g, '_').replace(/\+/g, '_').replace(/ /g, '_')}`;
-            const card = document.getElementById(safeId);
+                // Handle Active Region Switching
+                function selectRegion(regionName, flyToRegion = true, fromMap = false) {
+                    const safeId = `rcard-${regionName.replace(/\//g, '_').replace(/\+/g, '_').replace(/ /g, '_')}`;
+                    const card = document.getElementById(safeId);
 
-            if (activeRegion === regionName) {
-                // Toggle off
-                activeRegion = null;
-                document.getElementById('stat-selected-ports').innerText = '0';
-                if (card) card.classList.remove('open');
-            } else {
-                activeRegion = regionName;
-                document.getElementById('stat-selected-ports').innerText = regionGroups[regionName].length;
+                    if (activeRegion === regionName) {
+                        // Toggle off
+                        activeRegion = null;
+                        document.getElementById('stat-selected-ports').innerText = '0';
+                        if (card) card.classList.remove('open');
+                    } else {
+                        activeRegion = regionName;
+                        document.getElementById('stat-selected-ports').innerText = regionGroups[regionName].length;
 
-                // Close all others
-                document.querySelectorAll('.region-card.open').forEach(c => {
-                    if (c.id !== safeId) c.classList.remove('open');
-                });
+                        // Close all others
+                        document.querySelectorAll('.region-card.open').forEach(c => {
+                            if (c.id !== safeId) c.classList.remove('open');
+                        });
 
-                // If triggered from map polygon, also open the accordion
-                if (fromMap && card) {
-                    const drawerInner = card.querySelector('.region-ports-drawer-inner');
-                    if (drawerInner) {
-                        if (!regionSortState[regionName]) regionSortState[regionName] = { field: 'code', asc: true };
-                        buildPortRows(regionName, drawerInner);
-                        card.classList.add('open');
+                        // If triggered from map polygon, also open the accordion
+                        if (fromMap && card) {
+                            const drawerInner = card.querySelector('.region-ports-drawer-inner');
+                            if (drawerInner) {
+                                if (!regionSortState[regionName]) regionSortState[regionName] = { field: 'code', asc: true };
+                                buildPortRows(regionName, drawerInner);
+                                card.classList.add('open');
+                            }
+                        }
+                    }
+
+                    // Update selected border highlight on all cards
+                    const allCards = document.getElementsByClassName('region-card');
+                    for (let c of allCards) c.classList.remove('selected');
+
+                    if (activeRegion && card) {
+                        card.classList.add('selected');
+                        if (fromMap) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+
+                    updateRegionLayers();
+                    dimUnselectedRegionMarkers();
+
+                    // Fly to region bounds
+                    if (activeRegion && flyToRegion) {
+                        const ports = regionGroups[activeRegion].filter(p => p.lat !== null && p.lng !== null);
+                        if (ports.length > 0) {
+                            const latLngs = ports.map(p => L.latLng(p.lat, p.lng));
+                            const bounds = L.latLngBounds(latLngs);
+                            map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 10, duration: 1.2 });
+                        }
                     }
                 }
-            }
 
-            // Update selected border highlight on all cards
-            const allCards = document.getElementsByClassName('region-card');
-            for (let c of allCards) c.classList.remove('selected');
+                // ═══════════════════════════════════════════════════════════
+                // Trade Manager – Data Management & Map Visualization
+                // ═══════════════════════════════════════════════════════════
 
-            if (activeRegion && card) {
-                card.classList.add('selected');
-                if (fromMap) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-
-            updateRegionLayers();
-            dimUnselectedRegionMarkers();
-
-            // Fly to region bounds
-            if (activeRegion && flyToRegion) {
-                const ports = regionGroups[activeRegion].filter(p => p.lat !== null && p.lng !== null);
-                if (ports.length > 0) {
-                    const latLngs = ports.map(p => L.latLng(p.lat, p.lng));
-                    const bounds = L.latLngBounds(latLngs);
-                    map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 10, duration: 1.2 });
+                function initTradeManagers() {
+                    const stored = localStorage.getItem('TRADE_MANAGERS_DATA');
+                    if (stored) {
+                        try { tradeManagers = JSON.parse(stored); } catch (e) { tradeManagers = {}; }
+                    }
                 }
-            }
-        }
 
-        // ═══════════════════════════════════════════════════════════
-        // Trade Manager – Data Management & Map Visualization
-        // ═══════════════════════════════════════════════════════════
-
-        function initTradeManagers() {
-            const stored = localStorage.getItem('TRADE_MANAGERS_DATA');
-            if (stored) {
-                try { tradeManagers = JSON.parse(stored); } catch (e) { tradeManagers = {}; }
-            }
-        }
-
-        function saveTradeManagers() {
-            localStorage.setItem('TRADE_MANAGERS_DATA', JSON.stringify(tradeManagers));
-        }
-
-        function getUniqueManagers() {
-            const set = new Set(Object.values(tradeManagers).filter(v => v && v.trim() !== ''));
-            return [...set].sort();
-        }
-
-        function assignManagerColors() {
-            managerColors = {};
-            const managers = getUniqueManagers();
-            managers.forEach((mgr, index) => {
-                const hue = (index * 137.5 + 55) % 360;
-                managerColors[mgr] = `hsl(${hue}, 75%, 62%)`;
-            });
-        }
-
-        function openManagerEditInline(badgeEl, regionName) {
-            const currentValue = tradeManagers[regionName] || '';
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.className = 'manager-edit-inline';
-            input.value = currentValue;
-            input.placeholder = 'Manager name...';
-            badgeEl.replaceWith(input);
-            input.focus();
-            if (currentValue) input.select();
-
-            const save = () => {
-                const newName = input.value.trim();
-                if (newName) {
-                    tradeManagers[regionName] = newName;
-                } else {
-                    delete tradeManagers[regionName];
+                function saveTradeManagers() {
+                    localStorage.setItem('TRADE_MANAGERS_DATA', JSON.stringify(tradeManagers));
+                    if (typeof updateSelectedPortDetail === 'function') updateSelectedPortDetail();
                 }
-                saveTradeManagers();
-                assignManagerColors();
-                renderSidebarUI();
-                // If Trade Mgr tab is currently active, refresh it
-                if (document.getElementById('panel-mgr').classList.contains('active')) {
-                    renderTradeManagerTab();
+
+                function getUniqueManagers() {
+                    const set = new Set(Object.values(tradeManagers).filter(v => v && v.trim() !== ''));
+                    return [...set].sort();
                 }
-            };
 
-            input.addEventListener('blur', save);
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
-                if (e.key === 'Escape') {
-                    input.removeEventListener('blur', save);
-                    renderSidebarUI();
+                function assignManagerColors() {
+                    managerColors = {};
+                    const managers = getUniqueManagers();
+                    managers.forEach((mgr, index) => {
+                        const hue = (index * 137.5 + 55) % 360;
+                        managerColors[mgr] = `hsl(${hue}, 75%, 62%)`;
+                    });
                 }
-            });
-        }
 
-        function renderTradeManagerTab() {
-            assignManagerColors();
-            const container = document.getElementById('manager-list-container');
-            if (!container) return;
-            container.innerHTML = '';
+                function openManagerEditInline(badgeEl, regionName) {
+                    const currentValue = tradeManagers[regionName] || '';
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'manager-edit-inline';
+                    input.value = currentValue;
+                    input.placeholder = 'Manager name...';
+                    badgeEl.replaceWith(input);
+                    input.focus();
+                    if (currentValue) input.select();
 
-            const managers = getUniqueManagers();
+                    const save = () => {
+                        const newName = input.value.trim();
+                        if (newName) {
+                            tradeManagers[regionName] = newName;
+                        } else {
+                            delete tradeManagers[regionName];
+                        }
+                        saveTradeManagers();
+                        assignManagerColors();
+                        renderSidebarUI();
+                        // If Trade Mgr tab is currently active, refresh it
+                        if (document.getElementById('panel-mgr').classList.contains('active')) {
+                            renderTradeManagerTab();
+                        }
+                    };
 
-            if (managers.length === 0) {
-                container.innerHTML = `
+                    input.addEventListener('blur', save);
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+                        if (e.key === 'Escape') {
+                            input.removeEventListener('blur', save);
+                            renderSidebarUI();
+                        }
+                    });
+                }
+
+                function renderTradeManagerTab() {
+                    assignManagerColors();
+                    const container = document.getElementById('manager-list-container');
+                    if (!container) return;
+                    container.innerHTML = '';
+
+                    const managers = getUniqueManagers();
+
+                    if (managers.length === 0) {
+                        container.innerHTML = `
                     <div class="empty-state">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:44px;height:44px;opacity:0.4;">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -2227,27 +2287,27 @@
                         <span style="font-size:11px;max-width:85%;text-align:center;line-height:1.5;">Go to the <strong style="color:var(--accent-color);">Regions</strong> tab and click the <em style="color:#a78bfa;">+ Mgr</em> badge next to each region to assign a Trade Manager.</span>
                     </div>
                 `;
-                return;
-            }
+                        return;
+                    }
 
-            managers.forEach(mgr => {
-                const color = managerColors[mgr] || '#a78bfa';
-                const assignedRegions = Object.entries(tradeManagers)
-                    .filter(([, name]) => name === mgr)
-                    .map(([reg]) => reg)
-                    .sort();
+                    managers.forEach(mgr => {
+                        const color = managerColors[mgr] || '#a78bfa';
+                        const assignedRegions = Object.entries(tradeManagers)
+                            .filter(([, name]) => name === mgr)
+                            .map(([reg]) => reg)
+                            .sort();
 
-                const card = document.createElement('div');
-                card.className = `manager-card ${activeManagerName === mgr ? 'selected' : ''}`;
+                        const card = document.createElement('div');
+                        card.className = `manager-card ${activeManagerName === mgr ? 'selected' : ''}`;
 
-                const initials = mgr.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+                        const initials = mgr.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
 
-                const chipsHtml = assignedRegions.map(reg => {
-                    const rColor = regionColors[reg] || '#888';
-                    return `<span class="manager-region-chip" style="color:${rColor};border-color:${rColor}40;background:${rColor}18;" title="${reg}">${reg}</span>`;
-                }).join('');
+                        const chipsHtml = assignedRegions.map(reg => {
+                            const rColor = regionColors[reg] || '#888';
+                            return `<span class="manager-region-chip" style="color:${rColor};border-color:${rColor}40;background:${rColor}18;" title="${reg}">${reg}</span>`;
+                        }).join('');
 
-                card.innerHTML = `
+                        card.innerHTML = `
                     <div class="manager-card-header">
                         <div class="manager-avatar" style="background:linear-gradient(135deg,${color},${color}99);">${initials}</div>
                         <div style="flex:1;min-width:0;">
@@ -2258,69 +2318,69 @@
                     <div class="manager-regions-list">${chipsHtml || '<span style="font-size:11px;color:var(--text-secondary);font-style:italic;">No regions assigned</span>'}</div>
                 `;
 
-                card.addEventListener('click', () => selectTradeManager(mgr));
-                container.appendChild(card);
-            });
-        }
-
-        function selectTradeManager(mgrName) {
-            if (activeManagerName === mgrName) {
-                // toggle off
-                activeManagerName = null;
-                updateManagerHighlight();
-                renderTradeManagerTab();
-                return;
-            }
-            activeManagerName = mgrName;
-            // Turn off All mode if on
-            if (showAllManagersMode) {
-                showAllManagersMode = false;
-                const allBtn = document.getElementById('btn-all-managers');
-                if (allBtn) allBtn.classList.remove('active');
-                clearManagerLabels();
-            }
-            updateManagerHighlight();
-            renderTradeManagerTab();
-        }
-
-        function updateManagerHighlight() {
-            // Clear existing polygon layers and any previous labels
-            Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
-            clearManagerLabels();
-
-            if (activeManagerName) {
-                const myRegions = Object.entries(tradeManagers)
-                    .filter(([, name]) => name === activeManagerName)
-                    .map(([reg]) => reg);
-                const mgrColor = managerColors[activeManagerName] || '#a78bfa';
-
-                // Show manager's regions prominently
-                myRegions.forEach(reg => {
-                    const poly = polylinesMap[reg];
-                    if (poly) {
-                        poly.setStyle({ fillColor: mgrColor, color: mgrColor, fillOpacity: 0.22, opacity: 0.9, weight: 3, dashArray: null });
-                        poly.addTo(map);
-                    }
-                });
-
-                // Compute combined bounds & top-center position of all assigned regions
-                const allMgrPorts = PORTS_DATA.filter(p => myRegions.includes(p.region) && p.lat !== null && p.lng !== null);
-                if (allMgrPorts.length > 0) {
-                    let maxLat = -90;
-                    let sumLat = 0, sumLng = 0;
-                    allMgrPorts.forEach(p => {
-                        if (p.lat > maxLat) maxLat = p.lat;
-                        sumLat += p.lat;
-                        sumLng += p.lng;
+                        card.addEventListener('click', () => selectTradeManager(mgr));
+                        container.appendChild(card);
                     });
-                    const centerLng = sumLng / allMgrPorts.length;
-                    // Position label slightly above the northernmost latitude of the combined regions
-                    const topCenterLat = maxLat + 1.2;
+                }
 
-                    const regionChipsText = myRegions.join(' • ');
+                function selectTradeManager(mgrName) {
+                    if (activeManagerName === mgrName) {
+                        // toggle off
+                        activeManagerName = null;
+                        updateManagerHighlight();
+                        renderTradeManagerTab();
+                        return;
+                    }
+                    activeManagerName = mgrName;
+                    // Turn off All mode if on
+                    if (showAllManagersMode) {
+                        showAllManagersMode = false;
+                        const allBtn = document.getElementById('btn-all-managers');
+                        if (allBtn) allBtn.classList.remove('active');
+                        clearManagerLabels();
+                    }
+                    updateManagerHighlight();
+                    renderTradeManagerTab();
+                }
 
-                    // Clean, borderless, text-focused Trade Manager Label (No icons, no clipping)
-                    const labelHtml = `
+                function updateManagerHighlight() {
+                    // Clear existing polygon layers and any previous labels
+                    Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
+                    clearManagerLabels();
+
+                    if (activeManagerName) {
+                        const myRegions = Object.entries(tradeManagers)
+                            .filter(([, name]) => name === activeManagerName)
+                            .map(([reg]) => reg);
+                        const mgrColor = managerColors[activeManagerName] || '#a78bfa';
+
+                        // Show manager's regions prominently
+                        myRegions.forEach(reg => {
+                            const poly = polylinesMap[reg];
+                            if (poly) {
+                                poly.setStyle({ fillColor: mgrColor, color: mgrColor, fillOpacity: 0.22, opacity: 0.9, weight: 3, dashArray: null });
+                                poly.addTo(map);
+                            }
+                        });
+
+                        // Compute combined bounds & top-center position of all assigned regions
+                        const allMgrPorts = PORTS_DATA.filter(p => myRegions.includes(p.region) && p.lat !== null && p.lng !== null);
+                        if (allMgrPorts.length > 0) {
+                            let maxLat = -90;
+                            let sumLat = 0, sumLng = 0;
+                            allMgrPorts.forEach(p => {
+                                if (p.lat > maxLat) maxLat = p.lat;
+                                sumLat += p.lat;
+                                sumLng += p.lng;
+                            });
+                            const centerLng = sumLng / allMgrPorts.length;
+                            // Position label slightly above the northernmost latitude of the combined regions
+                            const topCenterLat = maxLat + 1.2;
+
+                            const regionChipsText = myRegions.join(' • ');
+
+                            // Clean, borderless, text-focused Trade Manager Label (No icons, no clipping)
+                            const labelHtml = `
                         <div style="
                             transform: translate(-50%, -100%);
                             white-space: nowrap;
@@ -2359,73 +2419,73 @@
                         </div>
                     `;
 
-                    const icon = L.divIcon({
-                        className: 'mgr-map-label',
-                        html: labelHtml,
-                        iconSize: null,
-                        iconAnchor: [0, 0]
-                    });
+                            const icon = L.divIcon({
+                                className: 'mgr-map-label',
+                                html: labelHtml,
+                                iconSize: null,
+                                iconAnchor: [0, 0]
+                            });
 
-                    const lbl = L.marker([topCenterLat, centerLng], { icon, zIndexOffset: 1000, interactive: false }).addTo(map);
-                    managerMapLabels.push(lbl);
-                }
+                            const lbl = L.marker([topCenterLat, centerLng], { icon, zIndexOffset: 1000, interactive: false }).addTo(map);
+                            managerMapLabels.push(lbl);
+                        }
 
-                // Color / dim markers
-                PORTS_DATA.forEach(port => {
-                    const marker = markerMap[port.code];
-                    if (!marker) return;
-                    if (myRegions.includes(port.region)) {
-                        marker.setStyle({ fillColor: mgrColor, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
+                        // Color / dim markers
+                        PORTS_DATA.forEach(port => {
+                            const marker = markerMap[port.code];
+                            if (!marker) return;
+                            if (myRegions.includes(port.region)) {
+                                marker.setStyle({ fillColor: mgrColor, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
+                            } else {
+                                marker.setStyle({ fillColor: regionColors[port.region], opacity: 0.12, fillOpacity: 0.08, radius: 4 });
+                            }
+                        });
+
+                        // Fly to bounds of manager's regions
+                        if (allMgrPorts.length > 0) {
+                            const latLngs = allMgrPorts.map(p => L.latLng(p.lat, p.lng));
+                            const bounds = L.latLngBounds(latLngs);
+                            map.flyToBounds(bounds, { padding: [80, 80], maxZoom: 7, duration: 1.2 });
+                        }
                     } else {
-                        marker.setStyle({ fillColor: regionColors[port.region], opacity: 0.12, fillOpacity: 0.08, radius: 4 });
+                        updateRegionLayers();
+                        dimUnselectedRegionMarkers();
                     }
-                });
-
-                // Fly to bounds of manager's regions
-                if (allMgrPorts.length > 0) {
-                    const latLngs = allMgrPorts.map(p => L.latLng(p.lat, p.lng));
-                    const bounds = L.latLngBounds(latLngs);
-                    map.flyToBounds(bounds, { padding: [80, 80], maxZoom: 7, duration: 1.2 });
                 }
-            } else {
-                updateRegionLayers();
-                dimUnselectedRegionMarkers();
-            }
-        }
 
-        function clearManagerLabels() {
-            managerMapLabels.forEach(lbl => map.removeLayer(lbl));
-            managerMapLabels = [];
-        }
+                function clearManagerLabels() {
+                    managerMapLabels.forEach(lbl => map.removeLayer(lbl));
+                    managerMapLabels = [];
+                }
 
-        function showAllManagersOnMap() {
-            clearManagerLabels();
-            Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
+                function showAllManagersOnMap() {
+                    clearManagerLabels();
+                    Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
 
-            if (!showAllManagersMode) {
-                updateRegionLayers();
-                dimUnselectedRegionMarkers();
-                return;
-            }
+                    if (!showAllManagersMode) {
+                        updateRegionLayers();
+                        dimUnselectedRegionMarkers();
+                        return;
+                    }
 
-            assignManagerColors();
+                    assignManagerColors();
 
-            Object.keys(polylinesMap).forEach(reg => {
-                const mgrForReg = tradeManagers[reg];
-                const color = mgrForReg ? (managerColors[mgrForReg] || regionColors[reg]) : regionColors[reg];
-                const poly = polylinesMap[reg];
-                poly.setStyle({ fillColor: color, color: color, fillOpacity: 0.12, opacity: 0.5, weight: 1.5, dashArray: '5, 5' });
-                poly.addTo(map);
+                    Object.keys(polylinesMap).forEach(reg => {
+                        const mgrForReg = tradeManagers[reg];
+                        const color = mgrForReg ? (managerColors[mgrForReg] || regionColors[reg]) : regionColors[reg];
+                        const poly = polylinesMap[reg];
+                        poly.setStyle({ fillColor: color, color: color, fillOpacity: 0.12, opacity: 0.5, weight: 1.5, dashArray: '5, 5' });
+                        poly.addTo(map);
 
-                // Label at centroid
-                const ports = (regionGroups[reg] || []).filter(p => p.lat !== null && p.lng !== null);
-                if (ports.length > 0) {
-                    const sumLat = ports.reduce((a, p) => a + p.lat, 0);
-                    const sumLng = ports.reduce((a, p) => a + p.lng, 0);
-                    const centerLat = sumLat / ports.length;
-                    const centerLng = sumLng / ports.length;
+                        // Label at centroid
+                        const ports = (regionGroups[reg] || []).filter(p => p.lat !== null && p.lng !== null);
+                        if (ports.length > 0) {
+                            const sumLat = ports.reduce((a, p) => a + p.lat, 0);
+                            const sumLng = ports.reduce((a, p) => a + p.lng, 0);
+                            const centerLat = sumLat / ports.length;
+                            const centerLng = sumLng / ports.length;
 
-                    const labelHtml = `
+                            const labelHtml = `
                         <div style="
                             background: rgba(11,15,25,0.88);
                             border: 1.5px solid ${color};
@@ -2441,103 +2501,104 @@
                         </div>
                     `;
 
-                    const icon = L.divIcon({
-                        className: 'mgr-map-label',
-                        html: labelHtml,
-                        iconSize: null,
-                        iconAnchor: [0, 0]
+                            const icon = L.divIcon({
+                                className: 'mgr-map-label',
+                                html: labelHtml,
+                                iconSize: null,
+                                iconAnchor: [0, 0]
+                            });
+
+                            const lbl = L.marker([centerLat, centerLng], { icon, zIndexOffset: 500, interactive: false }).addTo(map);
+                            managerMapLabels.push(lbl);
+                        }
                     });
 
-                    const lbl = L.marker([centerLat, centerLng], { icon, zIndexOffset: 500, interactive: false }).addTo(map);
-                    managerMapLabels.push(lbl);
+                    // Re-color all markers by manager
+                    PORTS_DATA.forEach(port => {
+                        const marker = markerMap[port.code];
+                        if (!marker) return;
+                        const mgrForPort = tradeManagers[port.region];
+                        const color = mgrForPort ? (managerColors[mgrForPort] || regionColors[port.region]) : regionColors[port.region];
+                        marker.setStyle({ fillColor: color, opacity: 0.8, fillOpacity: 0.7, radius: 5 });
+                    });
                 }
-            });
 
-            // Re-color all markers by manager
-            PORTS_DATA.forEach(port => {
-                const marker = markerMap[port.code];
-                if (!marker) return;
-                const mgrForPort = tradeManagers[port.region];
-                const color = mgrForPort ? (managerColors[mgrForPort] || regionColors[port.region]) : regionColors[port.region];
-                marker.setStyle({ fillColor: color, opacity: 0.8, fillOpacity: 0.7, radius: 5 });
-            });
-        }
+                // ═══════════════════════════════════════════════════════════
+                // Sales Team – Data Management & Map Visualization
+                // ═══════════════════════════════════════════════════════════
 
-        // ═══════════════════════════════════════════════════════════
-        // Sales Team – Data Management & Map Visualization
-        // ═══════════════════════════════════════════════════════════
-
-        function initSalesTeams() {
-            const stored = localStorage.getItem('SALES_TEAMS_DATA');
-            if (stored) {
-                try { salesTeams = JSON.parse(stored); } catch(e) { salesTeams = {}; }
-            }
-        }
-
-        function saveSalesTeams() {
-            localStorage.setItem('SALES_TEAMS_DATA', JSON.stringify(salesTeams));
-        }
-
-        function toggleSalesTeam(regionName) {
-            const curr = salesTeams[regionName];
-            let nextTeam = null;
-            if (!curr) {
-                nextTeam = 'Sales 1';
-                salesTeams[regionName] = 'Sales 1';
-            } else if (curr === 'Sales 1') {
-                nextTeam = 'Sales 2';
-                salesTeams[regionName] = 'Sales 2';
-            } else {
-                delete salesTeams[regionName];
-            }
-            saveSalesTeams();
-            renderSidebarUI();
-            if (nextTeam) {
-                selectSalesTeam(nextTeam);
-            } else {
-                if (document.getElementById('panel-sales').classList.contains('active')) {
-                    renderSalesTab();
+                function initSalesTeams() {
+                    const stored = localStorage.getItem('SALES_TEAMS_DATA');
+                    if (stored) {
+                        try { salesTeams = JSON.parse(stored); } catch (e) { salesTeams = {}; }
+                    }
                 }
-                if (activeSalesTeam) {
-                    updateSalesHighlight();
+
+                function saveSalesTeams() {
+                    localStorage.setItem('SALES_TEAMS_DATA', JSON.stringify(salesTeams));
+                    if (typeof updateSelectedPortDetail === 'function') updateSelectedPortDetail();
                 }
-            }
-        }
 
-        function clearSalesLabels() {
-            salesMapLabels.forEach(lbl => map.removeLayer(lbl));
-            salesMapLabels = [];
-        }
+                function toggleSalesTeam(regionName) {
+                    const curr = salesTeams[regionName];
+                    let nextTeam = null;
+                    if (!curr) {
+                        nextTeam = 'Sales 1';
+                        salesTeams[regionName] = 'Sales 1';
+                    } else if (curr === 'Sales 1') {
+                        nextTeam = 'Sales 2';
+                        salesTeams[regionName] = 'Sales 2';
+                    } else {
+                        delete salesTeams[regionName];
+                    }
+                    saveSalesTeams();
+                    renderSidebarUI();
+                    if (nextTeam) {
+                        selectSalesTeam(nextTeam);
+                    } else {
+                        if (document.getElementById('panel-sales').classList.contains('active')) {
+                            renderSalesTab();
+                        }
+                        if (activeSalesTeam) {
+                            updateSalesHighlight();
+                        }
+                    }
+                }
 
-        function renderSalesTab() {
-            const container = document.getElementById('sales-list-container');
-            if (!container) return;
-            container.innerHTML = '';
+                function clearSalesLabels() {
+                    salesMapLabels.forEach(lbl => map.removeLayer(lbl));
+                    salesMapLabels = [];
+                }
 
-            const teams = ['Sales 1', 'Sales 2'];
+                function renderSalesTab() {
+                    const container = document.getElementById('sales-list-container');
+                    if (!container) return;
+                    container.innerHTML = '';
 
-            teams.forEach(team => {
-                const isSales1 = team === 'Sales 1';
-                const color = isSales1 ? '#10b981' : '#0284c7';
-                const titleColorClass = isSales1 ? 'sales-1-title' : 'sales-2-title';
-                const cardClass = isSales1 ? 'sales-1-card' : 'sales-2-card';
+                    const teams = ['Sales 1', 'Sales 2'];
 
-                const assignedRegions = Object.entries(salesTeams)
-                    .filter(([, t]) => t === team)
-                    .map(([reg]) => reg)
-                    .sort();
+                    teams.forEach(team => {
+                        const isSales1 = team === 'Sales 1';
+                        const color = isSales1 ? '#10b981' : '#0284c7';
+                        const titleColorClass = isSales1 ? 'sales-1-title' : 'sales-2-title';
+                        const cardClass = isSales1 ? 'sales-1-card' : 'sales-2-card';
 
-                const totalPorts = assignedRegions.reduce((sum, reg) => sum + (regionGroups[reg] ? regionGroups[reg].length : 0), 0);
+                        const assignedRegions = Object.entries(salesTeams)
+                            .filter(([, t]) => t === team)
+                            .map(([reg]) => reg)
+                            .sort();
 
-                const card = document.createElement('div');
-                card.className = `sales-card ${cardClass} ${activeSalesTeam === team ? 'selected' : ''}`;
+                        const totalPorts = assignedRegions.reduce((sum, reg) => sum + (regionGroups[reg] ? regionGroups[reg].length : 0), 0);
 
-                const chipsHtml = assignedRegions.map(reg => {
-                    const rColor = regionColors[reg] || '#888';
-                    return `<span class="manager-region-chip" style="color:${rColor};border-color:${rColor}40;background:${rColor}18;" title="${reg}">${reg}</span>`;
-                }).join('');
+                        const card = document.createElement('div');
+                        card.className = `sales-card ${cardClass} ${activeSalesTeam === team ? 'selected' : ''}`;
 
-                card.innerHTML = `
+                        const chipsHtml = assignedRegions.map(reg => {
+                            const rColor = regionColors[reg] || '#888';
+                            return `<span class="manager-region-chip" style="color:${rColor};border-color:${rColor}40;background:${rColor}18;" title="${reg}">${reg}</span>`;
+                        }).join('');
+
+                        card.innerHTML = `
                     <div class="sales-card-header">
                         <div class="sales-team-title ${titleColorClass}">
                             <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -2555,70 +2616,70 @@
                     </div>
                 `;
 
-                card.addEventListener('click', () => selectSalesTeam(team));
-                container.appendChild(card);
-            });
-        }
-
-        function selectSalesTeam(teamName) {
-            if (activeSalesTeam === teamName) {
-                // Toggle off
-                activeSalesTeam = null;
-                updateSalesHighlight();
-                renderSalesTab();
-                return;
-            }
-            activeSalesTeam = teamName;
-            // Clear Trade Manager active selections & all mode
-            activeManagerName = null;
-            if (showAllManagersMode) {
-                showAllManagersMode = false;
-                const allBtn = document.getElementById('btn-all-managers');
-                if (allBtn) allBtn.classList.remove('active');
-            }
-            clearManagerLabels();
-            updateSalesHighlight();
-            renderSalesTab();
-        }
-
-        function updateSalesHighlight() {
-            Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
-            clearManagerLabels();
-            clearSalesLabels();
-
-            if (activeSalesTeam) {
-                const myRegions = Object.entries(salesTeams)
-                    .filter(([, team]) => team === activeSalesTeam)
-                    .map(([reg]) => reg);
-
-                const teamColor = activeSalesTeam === 'Sales 1' ? '#10b981' : '#38bdf8';
-
-                // Show team's regions prominently
-                myRegions.forEach(reg => {
-                    const poly = polylinesMap[reg];
-                    if (poly) {
-                        poly.setStyle({ fillColor: teamColor, color: teamColor, fillOpacity: 0.24, opacity: 0.9, weight: 3, dashArray: null });
-                        poly.addTo(map);
-                    }
-                });
-
-                // Compute combined bounds & top-center position of all assigned regions
-                const allTeamPorts = PORTS_DATA.filter(p => myRegions.includes(p.region) && p.lat !== null && p.lng !== null);
-                if (allTeamPorts.length > 0) {
-                    let maxLat = -90;
-                    let sumLat = 0, sumLng = 0;
-                    allTeamPorts.forEach(p => {
-                        if (p.lat > maxLat) maxLat = p.lat;
-                        sumLat += p.lat;
-                        sumLng += p.lng;
+                        card.addEventListener('click', () => selectSalesTeam(team));
+                        container.appendChild(card);
                     });
-                    const centerLng = sumLng / allTeamPorts.length;
-                    const topCenterLat = maxLat + 1.2;
+                }
 
-                    const regionChipsText = myRegions.join(' • ');
+                function selectSalesTeam(teamName) {
+                    if (activeSalesTeam === teamName) {
+                        // Toggle off
+                        activeSalesTeam = null;
+                        updateSalesHighlight();
+                        renderSalesTab();
+                        return;
+                    }
+                    activeSalesTeam = teamName;
+                    // Clear Trade Manager active selections & all mode
+                    activeManagerName = null;
+                    if (showAllManagersMode) {
+                        showAllManagersMode = false;
+                        const allBtn = document.getElementById('btn-all-managers');
+                        if (allBtn) allBtn.classList.remove('active');
+                    }
+                    clearManagerLabels();
+                    updateSalesHighlight();
+                    renderSalesTab();
+                }
 
-                    // Large, text-focused Sales Team Label at Top-Center
-                    const labelHtml = `
+                function updateSalesHighlight() {
+                    Object.values(polylinesMap).forEach(poly => map.removeLayer(poly));
+                    clearManagerLabels();
+                    clearSalesLabels();
+
+                    if (activeSalesTeam) {
+                        const myRegions = Object.entries(salesTeams)
+                            .filter(([, team]) => team === activeSalesTeam)
+                            .map(([reg]) => reg);
+
+                        const teamColor = activeSalesTeam === 'Sales 1' ? '#10b981' : '#38bdf8';
+
+                        // Show team's regions prominently
+                        myRegions.forEach(reg => {
+                            const poly = polylinesMap[reg];
+                            if (poly) {
+                                poly.setStyle({ fillColor: teamColor, color: teamColor, fillOpacity: 0.24, opacity: 0.9, weight: 3, dashArray: null });
+                                poly.addTo(map);
+                            }
+                        });
+
+                        // Compute combined bounds & top-center position of all assigned regions
+                        const allTeamPorts = PORTS_DATA.filter(p => myRegions.includes(p.region) && p.lat !== null && p.lng !== null);
+                        if (allTeamPorts.length > 0) {
+                            let maxLat = -90;
+                            let sumLat = 0, sumLng = 0;
+                            allTeamPorts.forEach(p => {
+                                if (p.lat > maxLat) maxLat = p.lat;
+                                sumLat += p.lat;
+                                sumLng += p.lng;
+                            });
+                            const centerLng = sumLng / allTeamPorts.length;
+                            const topCenterLat = maxLat + 1.2;
+
+                            const regionChipsText = myRegions.join(' • ');
+
+                            // Large, text-focused Sales Team Label at Top-Center
+                            const labelHtml = `
                         <div style="
                             transform: translate(-50%, -100%);
                             white-space: nowrap;
@@ -2657,145 +2718,596 @@
                         </div>
                     `;
 
-                    const icon = L.divIcon({
-                        className: 'mgr-map-label',
-                        html: labelHtml,
-                        iconSize: null,
-                        iconAnchor: [0, 0]
-                    });
+                            const icon = L.divIcon({
+                                className: 'mgr-map-label',
+                                html: labelHtml,
+                                iconSize: null,
+                                iconAnchor: [0, 0]
+                            });
 
-                    const lbl = L.marker([topCenterLat, centerLng], { icon, zIndexOffset: 1000, interactive: false }).addTo(map);
-                    salesMapLabels.push(lbl);
-                }
+                            const lbl = L.marker([topCenterLat, centerLng], { icon, zIndexOffset: 1000, interactive: false }).addTo(map);
+                            salesMapLabels.push(lbl);
+                        }
 
-                // Color / dim markers
-                PORTS_DATA.forEach(port => {
-                    const marker = markerMap[port.code];
-                    if (!marker) return;
-                    if (myRegions.includes(port.region)) {
-                        marker.setStyle({ fillColor: teamColor, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
+                        // Color / dim markers
+                        PORTS_DATA.forEach(port => {
+                            const marker = markerMap[port.code];
+                            if (!marker) return;
+                            if (myRegions.includes(port.region)) {
+                                marker.setStyle({ fillColor: teamColor, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
+                            } else {
+                                marker.setStyle({ fillColor: regionColors[port.region], opacity: 0.12, fillOpacity: 0.08, radius: 4 });
+                            }
+                        });
+
+                        // Fly to bounds
+                        if (allTeamPorts.length > 0) {
+                            const latLngs = allTeamPorts.map(p => L.latLng(p.lat, p.lng));
+                            const bounds = L.latLngBounds(latLngs);
+                            map.flyToBounds(bounds, { padding: [80, 80], maxZoom: 7, duration: 1.2 });
+                        }
                     } else {
-                        marker.setStyle({ fillColor: regionColors[port.region], opacity: 0.12, fillOpacity: 0.08, radius: 4 });
+                        updateRegionLayers();
+                        dimUnselectedRegionMarkers();
                     }
-                });
-
-                // Fly to bounds
-                if (allTeamPorts.length > 0) {
-                    const latLngs = allTeamPorts.map(p => L.latLng(p.lat, p.lng));
-                    const bounds = L.latLngBounds(latLngs);
-                    map.flyToBounds(bounds, { padding: [80, 80], maxZoom: 7, duration: 1.2 });
                 }
-            } else {
-                updateRegionLayers();
-                dimUnselectedRegionMarkers();
-            }
-        }
 
-        // -------------------------------------------------------------
-        // Service Lineup Route Curve drawing & LocalStorage persistence
-        // -------------------------------------------------------------
-        function initServices() {
-            const stored = localStorage.getItem('SERVICES_DATA');
-            if (stored) {
-                try {
-                    SERVICES_DATA = JSON.parse(stored);
-                } catch (e) {
-                    SERVICES_DATA = [...INITIAL_SERVICES_DATA];
+                // ═══════════════════════════════════════════════════════════
+                // Executive Sales Report (Clipboard Input & Hover Overlay)
+                // ═══════════════════════════════════════════════════════════
+                let salesReportRawText = '';
+                let parsedReportData = null;
+                let reportVisibility = true; // true = visible on hover, false = hidden
+
+                function initSalesReport() {
+                    const storedText = localStorage.getItem('SALES_REPORT_TEXT');
+                    const storedVis = localStorage.getItem('SALES_REPORT_VISIBILITY');
+
+                    if (storedVis !== null) {
+                        reportVisibility = storedVis === 'true';
+                    }
+                    updateReportVisibilityUI();
+
+                    if (storedText) {
+                        salesReportRawText = storedText;
+                        parsedReportData = parseSalesReport(storedText);
+                    }
                 }
-            } else {
-                SERVICES_DATA = [...INITIAL_SERVICES_DATA];
-                localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
-            }
-        }
 
-        function clearServiceCurves() {
-            if (activeServiceCurves && activeServiceCurves.length > 0) {
-                activeServiceCurves.forEach(c => map.removeLayer(c));
-                activeServiceCurves = [];
-            }
-        }
+                function parseSalesReport(text) {
+                    if (!text || !text.trim()) return null;
 
-        // ═══════════════════════════════════════════════════════════
-        // Draw service route with Turning Port detection.
-        // Outbound leg (forward) = dark yellow, Return leg = dark blue.
-        // Click any segment to open a rich dark popup.
-        // ═══════════════════════════════════════════════════════════
-        function drawServiceRoute(serviceObj) {
-            clearServiceCurves();
+                    const result = {
+                        title: 'Weekly Sales Report',
+                        regions: {}
+                    };
 
-            const portsInService = serviceObj.ports || [];
-            if (portsInService.length < 2) return;
+                    const lines = text.split(/\r?\n/);
+                    if (lines.length > 0 && lines[0].trim()) {
+                        result.title = lines[0].trim();
+                    }
 
-            // Resolve lat/lng for each port code
-            const latlngs = [];
-            portsInService.forEach(code => {
-                const pt = PORTS_DATA.find(p => p.code === code);
-                if (pt && pt.lat !== null && pt.lng !== null) {
-                    latlngs.push({ lat: pt.lat, lng: pt.lng, code: code });
+                    let currentSection = 0; // 1: Rate, 2: Utilization, 3: Remarks
+
+                    for (let i = 0; i < lines.length; i++) {
+                        const line = lines[i].trim();
+                        if (!line) continue;
+
+                        if (line.toLowerCase().includes('rate summary')) {
+                            currentSection = 1;
+                            continue;
+                        } else if (line.toLowerCase().includes('utilization') || line.toLowerCase().includes('blank sailing')) {
+                            currentSection = 2;
+                            continue;
+                        } else if (line.toLowerCase().includes('special remarks')) {
+                            currentSection = 3;
+                            continue;
+                        }
+
+                        // 1. Rate Summary parsing
+                        if (currentSection === 1) {
+                            if (line.toLowerCase().startsWith('region') && line.toLowerCase().includes('msc')) continue;
+                            let parts = line.split('\t');
+                            if (parts.length < 2) {
+                                parts = line.split(/\s{2,}/);
+                            }
+                            if (parts.length >= 2) {
+                                const regName = parts[0].trim();
+                                const comp = parts[1] ? parts[1].trim() : '-';
+                                const msc = parts[2] ? parts[2].trim() : '-';
+                                const change = parts[3] ? parts[3].trim() : '-';
+                                const pos = parts[4] ? parts[4].trim() : '-';
+
+                                if (!result.regions[regName]) {
+                                    result.regions[regName] = { rate: null, utilization: '', remarks: '' };
+                                }
+                                result.regions[regName].rate = { comp, msc, change, pos };
+                            }
+                        }
+                        // 2. Utilization bullet parsing
+                        else if (currentSection === 2) {
+                            let clean = line.replace(/^[•\-\*\s]+/, '');
+                            let colonIdx = clean.indexOf(':');
+                            if (colonIdx > 0) {
+                                let rKey = clean.substring(0, colonIdx).trim();
+                                let content = clean.substring(colonIdx + 1).trim();
+
+                                let subRegs = rKey.split('/').map(r => r.trim());
+                                subRegs.forEach(rName => {
+                                    if (!result.regions[rName]) {
+                                        result.regions[rName] = { rate: null, utilization: '', remarks: '' };
+                                    }
+                                    result.regions[rName].utilization = content;
+                                });
+                            }
+                        }
+                        // 3. Special Remarks bullet parsing
+                        else if (currentSection === 3) {
+                            let clean = line.replace(/^[•\-\*\s]+/, '');
+                            let colonIdx = clean.indexOf(':');
+                            if (colonIdx > 0) {
+                                let rKey = clean.substring(0, colonIdx).trim();
+                                let content = clean.substring(colonIdx + 1).trim();
+
+                                let subRegs = rKey.split('/').map(r => r.trim());
+                                subRegs.forEach(rName => {
+                                    if (!result.regions[rName]) {
+                                        result.regions[rName] = { rate: null, utilization: '', remarks: '' };
+                                    }
+                                    result.regions[rName].remarks = content;
+                                });
+                            }
+                        }
+                    }
+
+                    return result;
                 }
-            });
-            if (latlngs.length < 2) return;
 
-            // ── 1. Determine net travel direction ──────────────────────
-            // Walk the route, accumulating angular longitude steps
-            // (wrapping at ±180). Net positive → mostly eastbound (→Americas);
-            // net negative → mostly westbound (→Europe).
-            let cumLng = 0;
-            let walkLng = latlngs[0].lng;
-            for (let i = 1; i < latlngs.length; i++) {
-                let step = latlngs[i].lng - walkLng;
-                if (step > 180) step -= 360;
-                if (step < -180) step += 360;
-                cumLng += step;
-                walkLng += step;
-            }
-            const isEastbound = cumLng > 0;
+                function getReportDataForAppRegion(appRegion) {
+                    if (!parsedReportData || !parsedReportData.regions) return null;
 
-            // ── 2. Find Turning Port index ─────────────────────────────
-            // For westbound (Europe): turning port = port with minimum
-            // accumulated longitude offset (furthest west).
-            // For eastbound (Americas): turning port = maximum offset.
-            let turningIdx = Math.max(1, Math.floor(latlngs.length / 2));
-            let extremeVal = 0;   // cumulative offset at turning port
-            let runLng = 0;     // running cumulative offset from start
-            let prevLng = latlngs[0].lng;
-            for (let i = 1; i < latlngs.length - 1; i++) {
-                let step = latlngs[i].lng - prevLng;
-                if (step > 180) step -= 360;
-                if (step < -180) step += 360;
-                runLng += step;
-                prevLng = latlngs[i].lng + (step - (latlngs[i].lng - prevLng)); // keep the unwrapped value
-                prevLng = latlngs[i].lng; // OK – we use runLng as the tracker
+                    const aliasMap = {
+                        'NWC': ['NWC'],
+                        'EMED': ['East Med', 'EMED', 'East Mediterranean'],
+                        'WMED': ['West Med', 'WMED', 'West Mediterranean'],
+                        'NAF': ['North Africa', 'NAF'],
+                        'USWC': ['USWC'],
+                        'USEC': ['USEC'],
+                        'Canada EC': ['Canada'],
+                        'Canada WC': ['Canada'],
+                        'MEXICO EC': ['Mexico'],
+                        'MEXICO WC': ['Mexico'],
+                        'SAWC': ['SAWC'],
+                        'Central America': ['CAWC', 'Central America', 'Mexico'],
+                        'SAEC': ['SAEC'],
+                        'Red Sea': ['Red Sea'],
+                        'West Africa': ['Africa/IOC', 'Africa', 'W.Africa', 'West Africa'],
+                        'East Africa': ['Africa/IOC', 'Africa', 'E.Africa', 'East Africa'],
+                        'South Africa': ['Africa/IOC', 'Africa', 'S.Africa', 'South Africa'],
+                        'Indian Ocean': ['Africa/IOC', 'Africa', 'IOC', 'Indian Ocean'],
+                        'East Australia': ['Australia', 'AUEC', 'East Australia'],
+                        'West Australia': ['Australia', 'AUWC', 'West Australia'],
+                        'New Zealand': ['Australia', 'NZ', 'New Zealand'],
+                        'North India+Pakistan': ['India/Pakistan', 'India', 'Pakistan'],
+                        'South India+Sri Lanka': ['India/Pakistan', 'India', 'Sri Lanka'],
+                        'Middle East': ['Middle East'],
+                        'Intra Asia': ['Intra-Asia', 'Intra Asia'],
+                        'B/SEA': ['East Med', 'B/SEA'],
+                        'SCAN': ['NWC', 'SCAN'],
+                        'ADR/CEMED': ['East Med', 'ADR/CEMED'],
+                        'Por+Biscay': ['West Med', 'NWC', 'Por+Biscay'],
+                        'Caribbean': ['CAWC', 'Caribbean', 'SAEC']
+                    };
 
-                if (isEastbound ? (runLng > extremeVal) : (runLng < extremeVal)) {
-                    extremeVal = runLng;
-                    turningIdx = i;
+                    const targetKeys = aliasMap[appRegion] || [appRegion];
+
+                    for (let key of targetKeys) {
+                        if (parsedReportData.regions[key]) {
+                            return { key, data: parsedReportData.regions[key] };
+                        }
+                    }
+
+                    const lowerApp = appRegion.toLowerCase();
+                    for (let rKey of Object.keys(parsedReportData.regions)) {
+                        if (lowerApp.includes(rKey.toLowerCase()) || rKey.toLowerCase().includes(lowerApp)) {
+                            return { key: rKey, data: parsedReportData.regions[rKey] };
+                        }
+                    }
+
+                    return null;
                 }
-            }
 
-            // ── 3. Build rich popup HTML shared across all segments ────
-            const OUTBOUND_COLOR = '#d97706'; // amber/gold
-            const RETURN_COLOR = '#1d4ed8'; // deep blue
-            const TURNING_COLOR = '#7c3aed'; // purple accent
+                function showTradeReportOverlay(appRegion) {
+                    if (!reportVisibility) return;
 
-            const portBadgesHtml = latlngs.map((p, idx) => {
-                const isTurning = idx === turningIdx;
-                const isOutbound = idx <= turningIdx;
-                const isKorean = ['KRPUS', 'KRKAN', 'KRINC'].includes(p.code.toUpperCase());
+                    const overlay = document.getElementById('trade-report-overlay');
+                    const titleEl = document.getElementById('rep-region-title');
+                    const bodyEl = document.getElementById('rep-card-body');
+                    if (!overlay || !bodyEl) return;
 
-                const bg = isTurning ? TURNING_COLOR
-                    : isOutbound ? OUTBOUND_COLOR
-                        : RETURN_COLOR;
-                const label = isTurning ? `${p.code} ↩` : p.code;
+                    titleEl.innerText = appRegion;
 
-                // High visual highlight for Korean core ports (KRPUS, KRKAN, KRINC)
-                if (isKorean) {
-                    return `<span style="background:${bg};color:#ffffff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:900;white-space:nowrap;border:2px solid #10b981;box-shadow:0 0 8px rgba(16,185,129,0.7);z-index:20;">${label}</span>`;
+                    const match = getReportDataForAppRegion(appRegion);
+
+                    if (!match) {
+                        bodyEl.innerHTML = `
+                    <div class="report-empty-state">
+                        <div style="font-weight:600;margin-bottom:4px;color:#cbd5e1;">보고서 데이터 없음</div>
+                        <span>'${appRegion}' 지역에 해당하는 주간 리포트 항목이 없거나 아직 작성되지 않았습니다.</span>
+                    </div>
+                `;
+                        overlay.style.display = 'flex';
+                        return;
+                    }
+
+                    const { key, data } = match;
+                    let html = '';
+
+                    // 1. Rate Summary Box
+                    if (data.rate) {
+                        const posClass = (data.rate.pos || '').toLowerCase();
+                        let tagClass = 'aligned';
+                        if (posClass.includes('higher')) tagClass = 'higher';
+                        else if (posClass.includes('competitive')) tagClass = 'competitive';
+
+                        html += `
+                    <div class="report-sec-box">
+                        <div class="report-sec-title">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                            1. Rate Summary (${key})
+                        </div>
+                        <div class="report-rate-grid">
+                            <div class="report-rate-item">
+                                <span class="report-rate-lbl">Competitors FAK</span>
+                                <span class="report-rate-val" style="color:#fbbf24;">${data.rate.comp || '-'}</span>
+                            </div>
+                            <div class="report-rate-item">
+                                <span class="report-rate-lbl">MSC FAK</span>
+                                <span class="report-rate-val" style="color:#38bdf8;">${data.rate.msc || '-'}</span>
+                            </div>
+                            <div class="report-rate-item">
+                                <span class="report-rate-lbl">Rate Change</span>
+                                <span class="report-rate-val">${data.rate.change || '-'}</span>
+                            </div>
+                            <div class="report-rate-item">
+                                <span class="report-rate-lbl">Market Position</span>
+                                <div><span class="report-tag-pos ${tagClass}">${data.rate.pos || '-'}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                    }
+
+                    // 2. Utilization & Blank Sailing Box
+                    if (data.utilization) {
+                        html += `
+                    <div class="report-sec-box">
+                        <div class="report-sec-title">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                            </svg>
+                            2. Utilization & Blank Sailing
+                        </div>
+                        <div style="line-height:1.4;color:#e2e8f0;font-size:12px;">${data.utilization}</div>
+                    </div>
+                `;
+                    }
+
+                    // 3. Special Remarks Box
+                    if (data.remarks) {
+                        html += `
+                    <div class="report-sec-box">
+                        <div class="report-sec-title" style="color:#a78bfa;">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                            3. Special Remarks
+                        </div>
+                        <div style="line-height:1.4;color:#e2e8f0;font-size:12px;">${data.remarks}</div>
+                    </div>
+                `;
+                    }
+
+                    if (!html) {
+                        html = `<div class="report-empty-state">해당 지역에 수집된 주간 리포트 세부 데이터가 없습니다.</div>`;
+                    }
+
+                    bodyEl.innerHTML = html;
+                    overlay.style.display = 'flex';
                 }
-                return `<span style="background:${bg};color:#fff;padding:2px 6px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap;">${label}</span>`;
-            }).join(' ');
 
-            const popupHtml = `
+                function hideTradeReportOverlay() {
+                    const overlay = document.getElementById('trade-report-overlay');
+                    if (overlay) overlay.style.display = 'none';
+                }
+
+                function updateReportVisibilityUI() {
+                    const btn = document.getElementById('btn-toggle-report-visibility');
+                    if (!btn) return;
+                    if (reportVisibility) {
+                        btn.innerHTML = '👁️ 화면 표시: ON (보임)';
+                        btn.style.background = 'rgba(16, 185, 129, 0.2)';
+                        btn.style.color = '#34d399';
+                        btn.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+                    } else {
+                        btn.innerHTML = '🙈 화면 표시: OFF (숨김)';
+                        btn.style.background = 'rgba(239, 68, 68, 0.15)';
+                        btn.style.color = '#f87171';
+                        btn.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                    }
+                }
+
+                function setupSalesReportHandlers() {
+                    const reportBtn = document.getElementById('btn-sales-report');
+                    if (reportBtn) {
+                        reportBtn.onclick = () => {
+                            const modal = document.getElementById('sales-report-modal');
+                            const textarea = document.getElementById('sales-report-textarea');
+                            textarea.value = salesReportRawText;
+                            document.getElementById('sales-report-status-msg').innerText = '';
+                            updateReportVisibilityUI();
+                            modal.classList.add('open');
+                        };
+                    }
+
+                    const closeBtn = document.getElementById('sales-report-close-btn');
+                    if (closeBtn) {
+                        closeBtn.onclick = () => {
+                            document.getElementById('sales-report-modal').classList.remove('open');
+                        };
+                    }
+
+                    const cancelBtn = document.getElementById('sales-report-cancel-btn');
+                    if (cancelBtn) {
+                        cancelBtn.onclick = () => {
+                            document.getElementById('sales-report-modal').classList.remove('open');
+                        };
+                    }
+
+                    // Clipboard paste button
+                    const pasteBtn = document.getElementById('btn-paste-clipboard');
+                    if (pasteBtn) {
+                        pasteBtn.onclick = async () => {
+                            try {
+                                const text = await navigator.clipboard.readText();
+                                if (text) {
+                                    document.getElementById('sales-report-textarea').value = text;
+                                    document.getElementById('sales-report-status-msg').innerText = '📋 클립보드 내용을 성공적으로 불러왔습니다.';
+                                    document.getElementById('sales-report-status-msg').style.color = '#10b981';
+                                } else {
+                                    alert('클립보드가 비어 있거나 텍스트를 읽을 수 없습니다.');
+                                }
+                            } catch (err) {
+                                alert('클립보드 접근 권한이 없거나 브라우저에서 차단되었습니다. textarea에 직접 Ctrl+V로 붙여넣어 주세요.');
+                            }
+                        };
+                    }
+
+                    // Sample report button
+                    const sampleBtn = document.getElementById('btn-load-sample-report');
+                    if (sampleBtn) {
+                        sampleBtn.onclick = () => {
+                            const sampleText = `Weekly Sales Report (Week32) – Executive Summary
+
+1. Rate Summary by Region
+Region\tCompetitors’ FAK(20’/40’)\tMSC FAK\tRate Change\tMarket Position
+NWC\tUSD3100~3600/5100~5600\tUSD4550/7000\tExtended\tHigher
+East Med\tUSD3101~5216/4790~5918\tUSD4600/6700\t▲100/200\tHigher
+West Med\tUSD3600~5216/5137~6418\tUSD4900/6700\t▲100/200\tHigher
+North Africa\tUSD5450~6201/7900~8600\tUSD6300/8400\t▲100/200\tHigher
+USWC\tUSD7250~7400 (40’)\tUSD6400 (40’)\t▲300\tCompetitive
+USEC\tUSD10300~10500 (40’)\tUSD10500 (40’)\t▲1600\tCompetitive
+Canada\tVAN: USD7250~7400 (40’) TOR/MTL Ramp: USD8800~9400 (40’)\tVAN: USD6600 (40’) TOR/MTL Ramp: USD8800 (40’)\tVAN: ▲300 TOR/MTL: ▲500\tCompetitive
+Mexico\tUSD4200~4300/4500~4600\tUSD4850/5300\t▲600/800\tHigher
+SAWC\tUSD4200~4300/4500~4600\tUSD4850/5300\t▲600/800\tHigher
+CAWC\tUSD5700~5800/6100~6200\tUSD6100/6700\t▲600/800\tHigher
+SAEC\tBase ports: USD5400~6500/5700~6900 N.Brazil: USD6300~7500/6700~8300 Manaus: USD6000~7700/6500~8300 Paraguay: USD6200~7500/7400~8100\tBase ports: USD6700/6900 N.Brazil: USD7000/7400 Manaus: USD6900/8000 Paraguay: USD6400/7100\tBase ports: ▲500/500 N.Brazil: ▲500/500 Manaus: Extended Paraguay: Extended\tHigher
+Red Sea\tBase Port: USD5000~7700 Salalah: N.A\tBase Port: USD6400 Salalah: USD6400\t▲1000\tAligned
+Africa/IOC\tW.Africa: USD4000~4500 (20’) S.Africa: USD3800~4200 (20’) E.Africa: USD4000~4400 (20’) IOC: USD4000~4100 (20’)\tW.Africa: USD4350 (20’) S.Africa: USD4550 (20’) E.Africa: USD4600 (20’) IOC: USD4500 (20’)\tExtended\tHigher
+Australia\tAUEC: USD2100~2600/4200~5200 AUWC: USD2100~2400/4200~4800 NZ: USD1950~2100/3900~4200\tAUEC: USD2900/5800 AUWC: USD2600/5200 NZ: No FAK\tAUEC: ▲500/1000 AUWC: ▲300/600\tHigher
+India/Pakistan\tUSD1225~2600/1350~2600\tUSD2600/2600\t▲300/300\tHigher
+Middle East\tUSD4500/6500\tUSD6600/7800\t▲100/200\tHigher
+Intra-Asia\tUSD500/700\tUSD750/1450\tExtended\tHigher
+
+2. Utilization & Blank Sailing
+• NWC: MSC ~90%, competitors ~90%; “Albatros” Gwangyang omission in week34/36.
+• East Med: MSC ~90%; competitors 80~85%; No blank sailing.
+• West Med: MSC ~75%; competitors 70~75%; No blank sailing.
+• North Africa: MSC ~80%; competitors 80~85%; No blank sailing.
+• USWC: MSC full ship situation till week34; competitors above 95%; “Orient” Busan omission in week30.
+• USEC: MSC full ship situation till end-August; competitors ~90%; “America” blank sailing in week34.
+• Canada: MSC full ship situation till end-August; competitors ~90%; No blank sailing.
+• Mexico/SAWC/CAWC: MSC 100%; competitors 100%; No blank sailing.
+• SAEC: MSC ~80%; competitors ~80%; No blank sailing
+• Red Sea: Not full ship situation via “Jade” and “Zephyr”; competitors 70~80%; No blank sailing.
+• Africa/IOC: MSC stable for SAFR/EAFR/IOC, but slow for WAFR; competitors 80~90%; No blank sailing.
+• Australia: MSC ~88%; competitors ~89%; “Panda” blank sailing in week37.
+• India/Pakistan: MSC ~50%; competitors 80~90%; No blank sailing.
+• Middle East: No fixed allocation for this temporary service; No blank sailing.
+• Intra-Asia: MSC <10%; competitors 80~90%; No blank sailing.
+
+3. Special Remarks
+• NWC: Open release situation for GT/ST bookings till end-August, LT bookings controlled within commitments.
+• East Med: Demand softening, while volume driving and supporting spot cargo with aggressive rate quotation.
+• West Med: Flexibility on spot shipments, stable LG volume support with premium.
+• North Africa: 300Teu for Libya used-car volume secured in Aug, Algeria volume under review due to rate issue.
+• USWC: “Sentosa” capacity increased from 15,000Teu to 19,500-23,000Teu as from week34, promoting more volume to PSW.
+• USEC: Nothing particular.
+• Canada: PCS of USD 100/TEU as from 19th Aug (Gate-in date), PSS applicable as from 15th-31st Aug.
+• Mexico/SAWC/CAWC: Focusing on LATAM, allocation swapping limited due to restricted container movement at Iquique. Overall market trend to Mexico/SAWC rebounded in August with rate increase under tight space situation.
+• SAEC: Brazil POD freetime reduced from 20 days to 18 days, “Carioca” Busan omission continues.
+• Red Sea: Rate increased in Aug compared to Jul.
+• Africa/IOC: Rate levels in Aug similar with Jul, no GRI planned till 14th Aug.
+• Australia: Nothing particular.
+• India/Pakistan: Space restricted within given allocation.
+• Middle East: Nothing particular.
+• Intra-Asia: Commitment cargo aligned with historical lifting, any excess volume subject to prior approval from Geneva liners.`;
+
+                            document.getElementById('sales-report-textarea').value = sampleText;
+                            document.getElementById('sales-report-status-msg').innerText = '▶ Week32 주간 보고서 샘플이 로드되었습니다.';
+                            document.getElementById('sales-report-status-msg').style.color = '#a78bfa';
+                        };
+                    }
+
+                    // Toggle visibility button inside Modal
+                    const visBtn = document.getElementById('btn-toggle-report-visibility');
+                    if (visBtn) {
+                        visBtn.onclick = () => {
+                            reportVisibility = !reportVisibility;
+                            localStorage.setItem('SALES_REPORT_VISIBILITY', reportVisibility);
+                            updateReportVisibilityUI();
+                            if (!reportVisibility) hideTradeReportOverlay();
+                        };
+                    }
+
+                    // Delete report button
+                    const deleteBtn = document.getElementById('btn-delete-report');
+                    if (deleteBtn) {
+                        deleteBtn.onclick = () => {
+                            if (!confirm('저장된 주간 보고서 내용을 완전히 삭제하시겠습니까?')) return;
+                            salesReportRawText = '';
+                            parsedReportData = null;
+                            localStorage.removeItem('SALES_REPORT_TEXT');
+                            document.getElementById('sales-report-textarea').value = '';
+                            document.getElementById('sales-report-status-msg').innerText = '🗑️ 보고서 내용이 삭제되었습니다.';
+                            document.getElementById('sales-report-status-msg').style.color = '#f87171';
+                            hideTradeReportOverlay();
+                        };
+                    }
+
+                    // Save & Apply button
+                    const saveBtn = document.getElementById('sales-report-save-btn');
+                    if (saveBtn) {
+                        saveBtn.onclick = () => {
+                            const text = document.getElementById('sales-report-textarea').value;
+                            salesReportRawText = text;
+                            parsedReportData = parseSalesReport(text);
+                            localStorage.setItem('SALES_REPORT_TEXT', text);
+                            document.getElementById('sales-report-modal').classList.remove('open');
+                            if (parsedReportData) {
+                                alert('주간 보고서가 성공적으로 저장되었습니다!\n이제 트레이드 존이나 지도에 마우스를 올리면 관련 내용이 화면 오른쪽 하단 네모 박스에 표시됩니다.');
+                            }
+                        };
+                    }
+
+                    // Close overlay button handler
+                    const repCloseBtn = document.getElementById('rep-close-btn');
+                    if (repCloseBtn) {
+                        repCloseBtn.onclick = () => {
+                            hideTradeReportOverlay();
+                        };
+                    }
+                }
+
+                // -------------------------------------------------------------
+                // Service Lineup Route Curve drawing & LocalStorage persistence
+                // -------------------------------------------------------------
+                function initServices() {
+                    const stored = localStorage.getItem('SERVICES_DATA');
+                    if (stored) {
+                        try {
+                            SERVICES_DATA = JSON.parse(stored);
+                        } catch (e) {
+                            SERVICES_DATA = [...INITIAL_SERVICES_DATA];
+                        }
+                    } else {
+                        SERVICES_DATA = [...INITIAL_SERVICES_DATA];
+                        localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
+                    }
+                }
+
+                function clearServiceCurves() {
+                    if (activeServiceCurves && activeServiceCurves.length > 0) {
+                        activeServiceCurves.forEach(c => map.removeLayer(c));
+                        activeServiceCurves = [];
+                    }
+                }
+
+                // ═══════════════════════════════════════════════════════════
+                // Draw service route with Turning Port detection.
+                // Outbound leg (forward) = dark yellow, Return leg = dark blue.
+                // Click any segment to open a rich dark popup.
+                // ═══════════════════════════════════════════════════════════
+                function drawServiceRoute(serviceObj) {
+                    clearServiceCurves();
+
+                    const portsInService = serviceObj.ports || [];
+                    if (portsInService.length < 2) return;
+
+                    // Resolve lat/lng for each port code
+                    const latlngs = [];
+                    portsInService.forEach(code => {
+                        const pt = PORTS_DATA.find(p => p.code === code);
+                        if (pt && pt.lat !== null && pt.lng !== null) {
+                            latlngs.push({ lat: pt.lat, lng: pt.lng, code: code });
+                        }
+                    });
+                    if (latlngs.length < 2) return;
+
+                    // ── 1. Determine net travel direction ──────────────────────
+                    // Walk the route, accumulating angular longitude steps
+                    // (wrapping at ±180). Net positive → mostly eastbound (→Americas);
+                    // net negative → mostly westbound (→Europe).
+                    let cumLng = 0;
+                    let walkLng = latlngs[0].lng;
+                    for (let i = 1; i < latlngs.length; i++) {
+                        let step = latlngs[i].lng - walkLng;
+                        if (step > 180) step -= 360;
+                        if (step < -180) step += 360;
+                        cumLng += step;
+                        walkLng += step;
+                    }
+                    const isEastbound = cumLng > 0;
+
+                    // ── 2. Find Turning Port index ─────────────────────────────
+                    // For westbound (Europe): turning port = port with minimum
+                    // accumulated longitude offset (furthest west).
+                    // For eastbound (Americas): turning port = maximum offset.
+                    let turningIdx = Math.max(1, Math.floor(latlngs.length / 2));
+                    let extremeVal = 0;   // cumulative offset at turning port
+                    let runLng = 0;     // running cumulative offset from start
+                    let prevLng = latlngs[0].lng;
+                    for (let i = 1; i < latlngs.length - 1; i++) {
+                        let step = latlngs[i].lng - prevLng;
+                        if (step > 180) step -= 360;
+                        if (step < -180) step += 360;
+                        runLng += step;
+                        prevLng = latlngs[i].lng + (step - (latlngs[i].lng - prevLng)); // keep the unwrapped value
+                        prevLng = latlngs[i].lng; // OK – we use runLng as the tracker
+
+                        if (isEastbound ? (runLng > extremeVal) : (runLng < extremeVal)) {
+                            extremeVal = runLng;
+                            turningIdx = i;
+                        }
+                    }
+
+                    // ── 3. Build rich popup HTML shared across all segments ────
+                    const OUTBOUND_COLOR = '#d97706'; // amber/gold
+                    const RETURN_COLOR = '#1d4ed8'; // deep blue
+                    const TURNING_COLOR = '#7c3aed'; // purple accent
+
+                    const portBadgesHtml = latlngs.map((p, idx) => {
+                        const isTurning = idx === turningIdx;
+                        const isOutbound = idx <= turningIdx;
+                        const isKorean = ['KRPUS', 'KRKAN', 'KRINC'].includes(p.code.toUpperCase());
+
+                        const bg = isTurning ? TURNING_COLOR
+                            : isOutbound ? OUTBOUND_COLOR
+                                : RETURN_COLOR;
+                        const label = isTurning ? `${p.code} ↩` : p.code;
+
+                        // High visual highlight for Korean core ports (KRPUS, KRKAN, KRINC)
+                        if (isKorean) {
+                            return `<span style="background:${bg};color:#ffffff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:900;white-space:nowrap;border:2px solid #10b981;box-shadow:0 0 8px rgba(16,185,129,0.7);z-index:20;">${label}</span>`;
+                        }
+                        return `<span style="background:${bg};color:#fff;padding:2px 6px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap;">${label}</span>`;
+                    }).join(' ');
+
+                    const popupHtml = `
             <div style="font-family:'Outfit',sans-serif;min-width:300px;max-width:440px;">
               <div style="font-weight:800;font-size:15px;color:#00d2ff;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid rgba(0,210,255,0.25);">
                 ${serviceObj.service}
@@ -2804,6 +3316,9 @@
                 <span><b style="color:#94a3b8;">Code:</b>&nbsp;${serviceObj.svc_code || 'N/A'}</span>
                 <span><b style="color:#94a3b8;">Tally:</b>&nbsp;${serviceObj.tally || 'N/A'}</span>
                 <span><b style="color:#94a3b8;">Lashing:</b>&nbsp;${serviceObj.lashing || 'N/A'}</span>
+                <span><b style="color:#94a3b8;">Trade Manager:</b>&nbsp;${serviceObj.trade_manager || 'N/A'}</span>
+                <span><b style="color:#94a3b8;">Sales 1:</b>&nbsp;${serviceObj.sales_1 || 'N/A'}</span>
+                <span><b style="color:#94a3b8;">Sales 2:</b>&nbsp;${serviceObj.sales_2 || 'N/A'}</span>
               </div>
               <div style="font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#64748b;margin-bottom:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                 Port Rotation (${latlngs.length} ports)
@@ -2814,290 +3329,317 @@
               <div style="display:flex;flex-wrap:wrap;gap:4px;line-height:1.9;">${portBadgesHtml}</div>
             </div>`;
 
-            // ── 4. Draw bezier curve segments ──────────────────────────
-            for (let i = 0; i < latlngs.length - 1; i++) {
-                const p1 = latlngs[i];
-                const p2 = latlngs[i + 1];
+                    // ── 4. Draw bezier curve segments ──────────────────────────
+                    for (let i = 0; i < latlngs.length - 1; i++) {
+                        const p1 = latlngs[i];
+                        const p2 = latlngs[i + 1];
 
-                const isOutboundSeg = i < turningIdx;
-                const segColor = isOutboundSeg ? OUTBOUND_COLOR : RETURN_COLOR;
+                        const isOutboundSeg = i < turningIdx;
+                        const segColor = isOutboundSeg ? OUTBOUND_COLOR : RETURN_COLOR;
 
-                // Shortest-path longitude wrapping
-                let targetLng = p2.lng;
-                let diffL = targetLng - p1.lng;
-                if (diffL > 180) targetLng -= 360;
-                if (diffL < -180) targetLng += 360;
+                        // Shortest-path longitude wrapping
+                        let targetLng = p2.lng;
+                        let diffL = targetLng - p1.lng;
+                        if (diffL > 180) targetLng -= 360;
+                        if (diffL < -180) targetLng += 360;
 
-                // Quadratic bezier interpolation
-                const steps = 30;
-                const curveLatLngs = [];
-                const midLat = (p1.lat + p2.lat) / 2;
-                const midLng = (p1.lng + targetLng) / 2;
-                const curveness = 0.15;
-                const ctrlLat = midLat - (targetLng - p1.lng) * curveness;
-                const ctrlLng = midLng + (p2.lat - p1.lat) * curveness;
+                        // Quadratic bezier interpolation
+                        const steps = 30;
+                        const curveLatLngs = [];
+                        const midLat = (p1.lat + p2.lat) / 2;
+                        const midLng = (p1.lng + targetLng) / 2;
+                        const curveness = 0.15;
+                        const ctrlLat = midLat - (targetLng - p1.lng) * curveness;
+                        const ctrlLng = midLng + (p2.lat - p1.lat) * curveness;
 
-                for (let s = 0; s <= steps; s++) {
-                    const t = s / steps;
-                    const t0 = (1 - t) * (1 - t);
-                    const t1 = 2 * (1 - t) * t;
-                    const t2 = t * t;
-                    let lat = t0 * p1.lat + t1 * ctrlLat + t2 * p2.lat;
-                    let lng = t0 * p1.lng + t1 * ctrlLng + t2 * targetLng;
-                    if (lng < -30) lng += 360;
-                    if (lng > 330) lng -= 360;
-                    curveLatLngs.push([lat, lng]);
-                }
+                        for (let s = 0; s <= steps; s++) {
+                            const t = s / steps;
+                            const t0 = (1 - t) * (1 - t);
+                            const t1 = 2 * (1 - t) * t;
+                            const t2 = t * t;
+                            let lat = t0 * p1.lat + t1 * ctrlLat + t2 * p2.lat;
+                            let lng = t0 * p1.lng + t1 * ctrlLng + t2 * targetLng;
+                            if (lng < -30) lng += 360;
+                            if (lng > 330) lng -= 360;
+                            curveLatLngs.push([lat, lng]);
+                        }
 
-                const poly = L.polyline(curveLatLngs, {
-                    color: segColor,
-                    weight: 3.5,
-                    opacity: 0.9,
-                    className: 'route-curve'
-                }).addTo(map);
+                        const poly = L.polyline(curveLatLngs, {
+                            color: segColor,
+                            weight: 3.5,
+                            opacity: 0.9,
+                            className: 'route-curve'
+                        }).addTo(map);
 
-                // Hover tooltip with high-contrast theme
-                poly.bindTooltip(
-                    `<div class="route-tooltip-theme-content">
+                        // Hover tooltip with high-contrast theme
+                        poly.bindTooltip(
+                            `<div class="route-tooltip-theme-content">
                         <strong style="color: #1e3a8a; font-size: 13px;">${serviceObj.service}</strong><br>
                         <span style="color: #334155; font-weight: 600;">${p1.code} ➔ ${p2.code}</span> &nbsp;
                         <span style="color: ${segColor}; font-weight: 700;">${isOutboundSeg ? '▶ Outbound' : '◀ Return'}</span>
                     </div>`,
-                    { sticky: true, className: 'route-tooltip-theme' }
-                );
+                            { sticky: true, className: 'route-tooltip-theme' }
+                        );
 
-                // Click popup (rich detail)
-                poly.bindPopup(popupHtml, { maxWidth: 460, className: 'route-popup' });
+                        // Click popup (rich detail)
+                        poly.bindPopup(popupHtml, { maxWidth: 460, className: 'route-popup' });
 
-                activeServiceCurves.push(poly);
-            }
-        }
-
-        // Dim map markers that are not in the active region
-        function dimUnselectedRegionMarkers() {
-            PORTS_DATA.forEach(port => {
-                const marker = markerMap[port.code];
-                if (!marker) return;
-
-                const color = regionColors[port.region];
-
-                if (!activeRegion) {
-                    marker.setStyle({ fillColor: color, opacity: 0.8, fillOpacity: 0.75, radius: 5 });
-                } else if (port.region === activeRegion) {
-                    marker.setStyle({ fillColor: color, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
-                } else {
-                    marker.setStyle({ fillColor: color, opacity: 0.2, fillOpacity: 0.15, radius: 4 });
+                        activeServiceCurves.push(poly);
+                    }
                 }
-            });
-        }
 
-        // Handle Selected Port Switching
-        let currentPulsarIcon = null;
-        function selectPort(port, changeTab = true) {
-            selectedPort = port;
+                // Dim map markers that are not in the active region
+                function dimUnselectedRegionMarkers() {
+                    PORTS_DATA.forEach(port => {
+                        const marker = markerMap[port.code];
+                        if (!marker) return;
 
-            selectRegion(port.region, false);
+                        const color = regionColors[port.region];
 
-            if (changeTab) switchTab('detail');
+                        if (!activeRegion) {
+                            marker.setStyle({ fillColor: color, opacity: 0.8, fillOpacity: 0.75, radius: 5 });
+                        } else if (port.region === activeRegion) {
+                            marker.setStyle({ fillColor: color, opacity: 1.0, fillOpacity: 0.95, radius: 6 });
+                        } else {
+                            marker.setStyle({ fillColor: color, opacity: 0.2, fillOpacity: 0.15, radius: 4 });
+                        }
+                    });
+                }
 
-            document.getElementById('detail-empty-state').style.display = 'none';
-            document.getElementById('port-detail-panel').style.display = 'flex';
+                function updateSelectedPortDetail() {
+                    if (!selectedPort) return;
+                    const port = selectedPort;
 
-            document.getElementById('det-code').innerText = port.code;
-            document.getElementById('det-name').innerText = port.name;
-            document.getElementById('det-country').innerText = port.country;
-            document.getElementById('det-region').innerText = port.region;
-            document.getElementById('det-coords').innerText = `${port.lat}, ${port.lng}`;
+                    document.getElementById('det-code').innerText = port.code;
+                    document.getElementById('det-name').innerText = port.name;
+                    document.getElementById('det-country').innerText = port.country;
+                    document.getElementById('det-region').innerText = port.region;
+                    document.getElementById('det-coords').innerText = `${port.lat}, ${port.lng}`;
 
-            const commEl = document.getElementById('det-commerce');
-            if (port.open_commerce === 'X') {
-                commEl.innerText = 'Yes'; commEl.className = 'detail-status status-active';
-            } else {
-                commEl.innerText = 'No'; commEl.className = 'detail-status status-inactive';
-            }
+                    const mgr = tradeManagers[port.region] || 'Unassigned';
+                    const mgrEl = document.getElementById('det-manager');
+                    if (mgrEl) {
+                        mgrEl.innerText = mgr;
+                        mgrEl.style.color = (mgr && mgr !== 'Unassigned') ? '#a78bfa' : '#94a3b8';
+                    }
 
-            const cargoEl = document.getElementById('det-cargo');
-            if (port.open_cargo === 'X') {
-                cargoEl.innerText = 'Yes'; cargoEl.className = 'detail-status status-active';
-            } else {
-                cargoEl.innerText = 'No'; cargoEl.className = 'detail-status status-inactive';
-            }
+                    const sales = salesTeams[port.region] || 'Unassigned';
+                    const salesEl = document.getElementById('det-sales');
+                    if (salesEl) {
+                        salesEl.innerText = sales;
+                        if (sales === 'Sales 1') {
+                            salesEl.style.color = '#34d399';
+                        } else if (sales === 'Sales 2') {
+                            salesEl.style.color = '#38bdf8';
+                        } else {
+                            salesEl.style.color = '#94a3b8';
+                        }
+                    }
 
-            document.getElementById('det-fly-btn').onclick = () => flyToPort(port);
+                    const commEl = document.getElementById('det-commerce');
+                    if (port.open_commerce === 'X') {
+                        commEl.innerText = 'Yes'; commEl.className = 'detail-status status-active';
+                    } else {
+                        commEl.innerText = 'No'; commEl.className = 'detail-status status-inactive';
+                    }
 
-            // Pulsar ring – single marker at the (shifted) port coordinate
-            if (currentPulsarIcon) map.removeLayer(currentPulsarIcon);
+                    const cargoEl = document.getElementById('det-cargo');
+                    if (port.open_cargo === 'X') {
+                        cargoEl.innerText = 'Yes'; cargoEl.className = 'detail-status status-active';
+                    } else {
+                        cargoEl.innerText = 'No'; cargoEl.className = 'detail-status status-inactive';
+                    }
 
-            const regionColor = regionColors[port.region];
-            const pulsarIcon = L.divIcon({
-                className: 'glowing-pulsar',
-                html: `<div style="--curr-color: ${regionColor};"></div>`,
-                iconSize: [8, 8], iconAnchor: [4, 4]
-            });
-            currentPulsarIcon = L.marker([port.lat, port.lng], { icon: pulsarIcon, zIndexOffset: 1000 }).addTo(map);
+                    document.getElementById('det-fly-btn').onclick = () => flyToPort(port);
+                }
 
-            flyToPort(port);
-        }
+                // Handle Selected Port Switching
+                let currentPulsarIcon = null;
+                function selectPort(port, changeTab = true) {
+                    selectedPort = port;
 
-        function flyToPort(port) {
-            map.flyTo([port.lat, port.lng], 9, { animate: true, duration: 1.2 });
-            const marker = markerMap[port.code];
-            if (marker) setTimeout(() => marker.openPopup(), 1200);
-        }
+                    selectRegion(port.region, false);
 
-        // Switch Sidebar Panels
-        function switchTab(tab) {
-            ['tab-regions-btn','tab-detail-btn','tab-mgr-btn','tab-sales-btn'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.remove('active');
-            });
-            ['panel-regions','panel-detail','panel-mgr','panel-sales'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.remove('active');
-            });
+                    if (changeTab) switchTab('detail');
 
-            if (tab === 'regions') {
-                document.getElementById('tab-regions-btn').classList.add('active');
-                document.getElementById('panel-regions').classList.add('active');
-            } else if (tab === 'mgr') {
-                document.getElementById('tab-mgr-btn').classList.add('active');
-                document.getElementById('panel-mgr').classList.add('active');
-                renderTradeManagerTab();
-            } else if (tab === 'sales') {
-                document.getElementById('tab-sales-btn').classList.add('active');
-                document.getElementById('panel-sales').classList.add('active');
-                renderSalesTab();
-            } else {
-                document.getElementById('tab-detail-btn').classList.add('active');
-                document.getElementById('panel-detail').classList.add('active');
-            }
-        }
+                    document.getElementById('detail-empty-state').style.display = 'none';
+                    document.getElementById('port-detail-panel').style.display = 'flex';
 
-        // Interactive Auto-completions
-        const searchInput = document.getElementById('search-input');
-        const suggestionsBox = document.getElementById('suggestions');
+                    updateSelectedPortDetail();
 
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.trim().toLowerCase();
-            if (!query) {
-                suggestionsBox.style.display = 'none';
-                return;
-            }
+                    // Pulsar ring – single marker at the (shifted) port coordinate
+                    if (currentPulsarIcon) map.removeLayer(currentPulsarIcon);
 
-            // Filter ports matching Code or Name
-            const filtered = PORTS_DATA.filter(port =>
-                port.code.toLowerCase().includes(query) ||
-                port.name.toLowerCase().includes(query) ||
-                port.country.toLowerCase().includes(query)
-            ).slice(0, 10); // cap suggestions to 10
+                    const regionColor = regionColors[port.region];
+                    const pulsarIcon = L.divIcon({
+                        className: 'glowing-pulsar',
+                        html: `<div style="--curr-color: ${regionColor};"></div>`,
+                        iconSize: [8, 8], iconAnchor: [4, 4]
+                    });
+                    currentPulsarIcon = L.marker([port.lat, port.lng], { icon: pulsarIcon, zIndexOffset: 1000 }).addTo(map);
 
-            if (filtered.length === 0) {
-                suggestionsBox.innerHTML = `
+                    flyToPort(port);
+                }
+
+                function flyToPort(port) {
+                    map.flyTo([port.lat, port.lng], 9, { animate: true, duration: 1.2 });
+                    const marker = markerMap[port.code];
+                    if (marker) setTimeout(() => marker.openPopup(), 1200);
+                }
+
+                // Switch Sidebar Panels
+                function switchTab(tab) {
+                    ['tab-regions-btn', 'tab-detail-btn', 'tab-mgr-btn', 'tab-sales-btn'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.classList.remove('active');
+                    });
+                    ['panel-regions', 'panel-detail', 'panel-mgr', 'panel-sales'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.classList.remove('active');
+                    });
+
+                    if (tab === 'regions') {
+                        document.getElementById('tab-regions-btn').classList.add('active');
+                        document.getElementById('panel-regions').classList.add('active');
+                    } else if (tab === 'mgr') {
+                        document.getElementById('tab-mgr-btn').classList.add('active');
+                        document.getElementById('panel-mgr').classList.add('active');
+                        renderTradeManagerTab();
+                    } else if (tab === 'sales') {
+                        document.getElementById('tab-sales-btn').classList.add('active');
+                        document.getElementById('panel-sales').classList.add('active');
+                        renderSalesTab();
+                    } else {
+                        document.getElementById('tab-detail-btn').classList.add('active');
+                        document.getElementById('panel-detail').classList.add('active');
+                    }
+                }
+
+                // Interactive Auto-completions
+                const searchInput = document.getElementById('search-input');
+                const suggestionsBox = document.getElementById('suggestions');
+
+                searchInput.addEventListener('input', () => {
+                    const query = searchInput.value.trim().toLowerCase();
+                    if (!query) {
+                        suggestionsBox.style.display = 'none';
+                        return;
+                    }
+
+                    // Filter ports matching Code or Name
+                    const filtered = PORTS_DATA.filter(port =>
+                        port.code.toLowerCase().includes(query) ||
+                        port.name.toLowerCase().includes(query) ||
+                        port.country.toLowerCase().includes(query)
+                    ).slice(0, 10); // cap suggestions to 10
+
+                    if (filtered.length === 0) {
+                        suggestionsBox.innerHTML = `
                     <div style="padding: 12px 16px; font-size:13px; color:var(--text-secondary);">
                         No matching ports found
                     </div>
                 `;
-            } else {
-                suggestionsBox.innerHTML = '';
-                filtered.forEach((port, idx) => {
-                    const div = document.createElement('div');
-                    div.className = 'suggestion-item';
-                    div.onclick = () => {
-                        selectPort(port);
-                        searchInput.value = `${port.code} - ${port.name}`;
-                        suggestionsBox.style.display = 'none';
-                    };
-                    div.innerHTML = `
+                    } else {
+                        suggestionsBox.innerHTML = '';
+                        filtered.forEach((port, idx) => {
+                            const div = document.createElement('div');
+                            div.className = 'suggestion-item';
+                            div.onclick = () => {
+                                selectPort(port);
+                                searchInput.value = `${port.code} - ${port.name}`;
+                                suggestionsBox.style.display = 'none';
+                            };
+                            div.innerHTML = `
                         <div>
                             <div class="suggestion-name">${port.name}</div>
                             <div style="font-size:11px; color:var(--text-secondary); margin-top:2px;">${port.country}</div>
                         </div>
                         <span class="suggestion-code">${port.code}</span>
                     `;
-                    suggestionsBox.appendChild(div);
+                            suggestionsBox.appendChild(div);
+                        });
+                    }
+                    suggestionsBox.style.display = 'block';
                 });
-            }
-            suggestionsBox.style.display = 'block';
-        });
 
-        // Close search dropdown on click outside
-        document.addEventListener('click', (e) => {
-            if (e.target !== searchInput && e.target !== suggestionsBox) {
-                suggestionsBox.style.display = 'none';
-            }
-        });
+                // Close search dropdown on click outside
+                document.addEventListener('click', (e) => {
+                    if (e.target !== searchInput && e.target !== suggestionsBox) {
+                        suggestionsBox.style.display = 'none';
+                    }
+                });
 
-        // Toggle Buttons logic
-        document.getElementById('btn-show-all-poly').onclick = function () {
-            showAllRegionsMode = !showAllRegionsMode;
-            this.classList.toggle('active', showAllRegionsMode);
-            updateRegionLayers();
-        };
+                // Toggle Buttons logic
+                document.getElementById('btn-show-all-poly').onclick = function () {
+                    showAllRegionsMode = !showAllRegionsMode;
+                    this.classList.toggle('active', showAllRegionsMode);
+                    updateRegionLayers();
+                };
 
-        document.getElementById('btn-show-active-poly').onclick = function () {
-            showActiveRegionHighlightMode = !showActiveRegionHighlightMode;
-            this.classList.toggle('active', showActiveRegionHighlightMode);
-            updateRegionLayers();
-        };
+                document.getElementById('btn-show-active-poly').onclick = function () {
+                    showActiveRegionHighlightMode = !showActiveRegionHighlightMode;
+                    this.classList.toggle('active', showActiveRegionHighlightMode);
+                    updateRegionLayers();
+                };
 
-        document.getElementById('btn-all-managers').onclick = function () {
-            showAllManagersMode = !showAllManagersMode;
-            activeManagerName = null;
-            this.classList.toggle('active', showAllManagersMode);
-            assignManagerColors();
-            if (!showAllManagersMode) {
-                clearManagerLabels();
-                updateRegionLayers();
-                dimUnselectedRegionMarkers();
-            } else {
-                showAllManagersOnMap();
-            }
-        };
+                document.getElementById('btn-all-managers').onclick = function () {
+                    showAllManagersMode = !showAllManagersMode;
+                    activeManagerName = null;
+                    this.classList.toggle('active', showAllManagersMode);
+                    assignManagerColors();
+                    if (!showAllManagersMode) {
+                        clearManagerLabels();
+                        updateRegionLayers();
+                        dimUnselectedRegionMarkers();
+                    } else {
+                        showAllManagersOnMap();
+                    }
+                };
 
-        // -------------------------------------------------------------
-        // Services CRUD Operations Panel / Excel Sheet Viewer Interaction
-        // -------------------------------------------------------------
-        const modal = document.getElementById('services-manager-modal');
-        const modalList = document.getElementById('modal-services-list');
-        const modalSearch = document.getElementById('modal-search-input');
-        const formEl = document.getElementById('service-form');
-        const formEmptyEl = document.getElementById('service-form-empty-state');
-        let activeEditIndex = null;
+                // -------------------------------------------------------------
+                // Services CRUD Operations Panel / Excel Sheet Viewer Interaction
+                // -------------------------------------------------------------
+                const modal = document.getElementById('services-manager-modal');
+                const modalList = document.getElementById('modal-services-list');
+                const modalSearch = document.getElementById('modal-search-input');
+                const formEl = document.getElementById('service-form');
+                const formEmptyEl = document.getElementById('service-form-empty-state');
+                let activeEditIndex = null;
 
-        // Open modal
-        document.getElementById('btn-manage-services').onclick = () => {
-            activeEditIndex = null;
-            formEl.style.display = 'none';
-            formEmptyEl.style.display = 'flex';
-            modalSearch.value = '';
-            renderModalServices();
-            modal.classList.add('open');
-        };
+                // Open modal
+                document.getElementById('btn-manage-services').onclick = () => {
+                    activeEditIndex = null;
+                    formEl.style.display = 'none';
+                    formEmptyEl.style.display = 'flex';
+                    modalSearch.value = '';
+                    renderModalServices();
+                    modal.classList.add('open');
+                };
 
-        // Close modal
-        document.getElementById('modal-close-btn').onclick = () => {
-            modal.classList.remove('open');
-        };
-        modal.onclick = (e) => {
-            if (e.target === modal) modal.classList.remove('open');
-        };
+                // Close modal
+                document.getElementById('modal-close-btn').onclick = () => {
+                    modal.classList.remove('open');
+                };
+                modal.onclick = (e) => {
+                    if (e.target === modal) modal.classList.remove('open');
+                };
 
-        // Render services list inside modal
-        function renderModalServices() {
-            const query = modalSearch.value.trim().toLowerCase();
-            modalList.innerHTML = '';
+                // Render services list inside modal
+                function renderModalServices() {
+                    const query = modalSearch.value.trim().toLowerCase();
+                    modalList.innerHTML = '';
 
-            SERVICES_DATA.forEach((svc, index) => {
-                if (query && !svc.service.toLowerCase().includes(query) && !svc.svc_code.toLowerCase().includes(query)) {
-                    return;
-                }
+                    SERVICES_DATA.forEach((svc, index) => {
+                        if (query && !svc.service.toLowerCase().includes(query) && !svc.svc_code.toLowerCase().includes(query)) {
+                            return;
+                        }
 
-                const item = document.createElement('div');
-                item.className = `modal-list-item ${activeEditIndex === index ? 'active' : ''}`;
-                item.onclick = () => populateForm(svc, index);
+                        const item = document.createElement('div');
+                        item.className = `modal-list-item ${activeEditIndex === index ? 'active' : ''}`;
+                        item.onclick = () => populateForm(svc, index);
 
-                const portsCount = svc.ports ? svc.ports.length : 0;
-                item.innerHTML = `
+                        const portsCount = svc.ports ? svc.ports.length : 0;
+                        item.innerHTML = `
                     <div class="modal-list-name">${svc.service || 'Unnamed Service'}</div>
                     <div class="modal-list-meta">
                         <span>Code: ${svc.svc_code || 'N/A'}</span>
@@ -3105,155 +3647,157 @@
                         <span>Tally: ${svc.tally || 'N/A'}</span>
                     </div>
                 `;
-                modalList.appendChild(item);
-            });
-        }
+                        modalList.appendChild(item);
+                    });
+                }
 
-        // Search in modal
-        modalSearch.oninput = () => renderModalServices();
+                // Search in modal
+                modalSearch.oninput = () => renderModalServices();
 
-        // Populate Edit Form
-        function populateForm(svc, index) {
-            activeEditIndex = index;
-            document.querySelectorAll('.modal-list-item').forEach((item, i) => {
-                item.classList.toggle('active', i === index);
-            });
+                // Populate Edit Form
+                function populateForm(svc, index) {
+                    activeEditIndex = index;
+                    document.querySelectorAll('.modal-list-item').forEach((item, i) => {
+                        item.classList.toggle('active', i === index);
+                    });
 
-            formEmptyEl.style.display = 'none';
-            formEl.style.display = 'flex';
+                    formEmptyEl.style.display = 'none';
+                    formEl.style.display = 'flex';
 
-            document.getElementById('form-service-index').value = index;
-            document.getElementById('form-service-name').value = svc.service || '';
-            document.getElementById('form-service-code').value = svc.svc_code || '';
-            document.getElementById('form-service-terminal').value = svc.terminal || '';
-            document.getElementById('form-service-direction').value = svc.direction || '';
-            document.getElementById('form-service-tally').value = svc.tally || '';
-            document.getElementById('form-service-lashing').value = svc.lashing || '';
-            document.getElementById('form-service-ports').value = svc.ports ? svc.ports.join(', ') : '';
-        }
+                    document.getElementById('form-service-index').value = index;
+                    document.getElementById('form-service-name').value = svc.service || '';
+                    document.getElementById('form-service-code').value = svc.svc_code || '';
+                    document.getElementById('form-service-terminal').value = svc.terminal || '';
+                    document.getElementById('form-service-direction').value = svc.direction || '';
+                    document.getElementById('form-service-tally').value = svc.tally || '';
+                    document.getElementById('form-service-lashing').value = svc.lashing || '';
+                    document.getElementById('form-service-ports').value = svc.ports ? svc.ports.join(', ') : '';
+                }
 
-        // Add service button click
-        document.getElementById('modal-btn-add-service').onclick = () => {
-            const newSvc = {
-                service: 'NEW SERVICE ROUTE',
-                svc_code: 'NEW',
-                terminal: '',
-                direction: 'W',
-                tally: '',
-                lashing: '',
-                ports: []
-            };
-            SERVICES_DATA.unshift(newSvc);
-            localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
-            activeEditIndex = 0;
-            renderModalServices();
-            populateForm(newSvc, 0);
-        };
+                // Add service button click
+                document.getElementById('modal-btn-add-service').onclick = () => {
+                    const newSvc = {
+                        service: 'NEW SERVICE ROUTE',
+                        svc_code: 'NEW',
+                        terminal: '',
+                        direction: 'W',
+                        tally: '',
+                        lashing: '',
+                        ports: []
+                    };
+                    SERVICES_DATA.unshift(newSvc);
+                    localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
+                    activeEditIndex = 0;
+                    renderModalServices();
+                    populateForm(newSvc, 0);
+                };
 
-        // Save service changes
-        document.getElementById('form-btn-save').onclick = () => {
-            if (activeEditIndex === null) return;
+                // Save service changes
+                document.getElementById('form-btn-save').onclick = () => {
+                    if (activeEditIndex === null) return;
 
-            const index = parseInt(document.getElementById('form-service-index').value, 10);
-            const rawPorts = document.getElementById('form-service-ports').value;
-            const parsedPorts = rawPorts.split(',')
-                .map(p => p.trim().toUpperCase())
-                .filter(p => p.length > 0);
+                    const index = parseInt(document.getElementById('form-service-index').value, 10);
+                    const rawPorts = document.getElementById('form-service-ports').value;
+                    const parsedPorts = rawPorts.split(',')
+                        .map(p => p.trim().toUpperCase())
+                        .filter(p => p.length > 0);
 
-            // Update local memory data structure
-            SERVICES_DATA[index] = {
-                service: document.getElementById('form-service-name').value.trim(),
-                svc_code: document.getElementById('form-service-code').value.trim(),
-                terminal: document.getElementById('form-service-terminal').value.trim(),
-                direction: document.getElementById('form-service-direction').value.trim(),
-                tally: document.getElementById('form-service-tally').value.trim(),
-                lashing: document.getElementById('form-service-lashing').value.trim(),
-                ports: parsedPorts
-            };
+                    // Update local memory data structure
+                    SERVICES_DATA[index] = {
+                        service: document.getElementById('form-service-name').value.trim(),
+                        svc_code: document.getElementById('form-service-code').value.trim(),
+                        terminal: document.getElementById('form-service-terminal').value.trim(),
+                        direction: document.getElementById('form-service-direction').value.trim(),
+                        tally: document.getElementById('form-service-tally').value.trim(),
+                        lashing: document.getElementById('form-service-lashing').value.trim(),
+                        ports: parsedPorts
+                    };
 
-            // Write modified payload to persistent storage
-            localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
+                    // Write modified payload to persistent storage
+                    localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
 
-            // Success indicator feedback
-            const btn = document.getElementById('form-btn-save');
-            const origText = btn.textContent;
-            btn.textContent = 'Saved successfully ✓';
-            btn.style.backgroundColor = '#10b981';
-            btn.style.color = '#ffffff';
-            setTimeout(() => {
-                btn.textContent = origText;
-                btn.style.backgroundColor = '';
-                btn.style.color = '';
-            }, 1500);
+                    // Success indicator feedback
+                    const btn = document.getElementById('form-btn-save');
+                    const origText = btn.textContent;
+                    btn.textContent = 'Saved successfully ✓';
+                    btn.style.backgroundColor = '#10b981';
+                    btn.style.color = '#ffffff';
+                    setTimeout(() => {
+                        btn.textContent = origText;
+                        btn.style.backgroundColor = '';
+                        btn.style.color = '';
+                    }, 1500);
 
-            // Re-sync UI accordion lists
-            renderModalServices();
-            renderSidebarUI();
+                    // Re-sync UI accordion lists
+                    renderModalServices();
+                    renderSidebarUI();
 
-            // Draw route on map instantly
-            drawServiceRoute(SERVICES_DATA[index]);
-        };
+                    // Draw route on map instantly
+                    drawServiceRoute(SERVICES_DATA[index]);
+                };
 
-        // Delete service click
-        document.getElementById('form-btn-delete').onclick = () => {
-            if (activeEditIndex === null) return;
-            if (!confirm('Are you sure you want to delete this service lineup?')) return;
+                // Delete service click
+                document.getElementById('form-btn-delete').onclick = () => {
+                    if (activeEditIndex === null) return;
+                    if (!confirm('Are you sure you want to delete this service lineup?')) return;
 
-            SERVICES_DATA.splice(activeEditIndex, 1);
-            localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
+                    SERVICES_DATA.splice(activeEditIndex, 1);
+                    localStorage.setItem('SERVICES_DATA', JSON.stringify(SERVICES_DATA));
 
-            activeEditIndex = null;
-            formEl.style.display = 'none';
-            formEmptyEl.style.display = 'flex';
+                    activeEditIndex = null;
+                    formEl.style.display = 'none';
+                    formEmptyEl.style.display = 'flex';
 
-            clearServiceCurves();
-            renderModalServices();
-            renderSidebarUI();
-        };
+                    clearServiceCurves();
+                    renderModalServices();
+                    renderSidebarUI();
+                };
 
-        // Deselect all button click handler
-        document.getElementById('btn-deselect-all').onclick = function () {
-            activeRegion = null;
-            selectedPort = null;
-            activeSalesTeam = null;
-            activeManagerName = null;
+                // Deselect all button click handler
+                document.getElementById('btn-deselect-all').onclick = function () {
+                    activeRegion = null;
+                    selectedPort = null;
+                    activeSalesTeam = null;
+                    activeManagerName = null;
 
-            // Clear route visual assets
-            clearServiceCurves();
-            clearManagerLabels();
-            clearSalesLabels();
-            if (currentPulsarIcon) {
-                map.removeLayer(currentPulsarIcon);
-                currentPulsarIcon = null;
-            }
-            map.closePopup();
+                    // Clear route visual assets
+                    clearServiceCurves();
+                    clearManagerLabels();
+                    clearSalesLabels();
+                    if (currentPulsarIcon) {
+                        map.removeLayer(currentPulsarIcon);
+                        currentPulsarIcon = null;
+                    }
+                    map.closePopup();
 
-            // Set fly boundaries back to default wide lens view
-            map.flyTo([-10, 150], 3, { animate: true, duration: 1.0 });
+                    // Set fly boundaries back to default wide lens view
+                    map.flyTo([-10, 150], 3, { animate: true, duration: 1.0 });
 
-            // Remove styling classes
-            document.querySelectorAll('.region-card.open').forEach(c => c.classList.remove('open'));
-            document.querySelectorAll('.region-card.selected').forEach(c => c.classList.remove('selected'));
-            document.querySelectorAll('.port-row-item.selected').forEach(c => c.classList.remove('selected'));
+                    // Remove styling classes
+                    document.querySelectorAll('.region-card.open').forEach(c => c.classList.remove('open'));
+                    document.querySelectorAll('.region-card.selected').forEach(c => c.classList.remove('selected'));
+                    document.querySelectorAll('.port-row-item.selected').forEach(c => c.classList.remove('selected'));
 
-            document.getElementById('stat-selected-ports').innerText = '0';
-            document.getElementById('detail-empty-state').style.display = 'flex';
-            document.getElementById('port-detail-panel').style.display = 'none';
+                    document.getElementById('stat-selected-ports').innerText = '0';
+                    document.getElementById('detail-empty-state').style.display = 'flex';
+                    document.getElementById('port-detail-panel').style.display = 'none';
 
-            updateRegionLayers();
-            dimUnselectedRegionMarkers();
-        };
+                    updateRegionLayers();
+                    dimUnselectedRegionMarkers();
+                };
 
-        // App Bootstrapping
-        window.onload = () => {
-            initServices();
-            initTradeManagers();
-            initSalesTeams();
-            initRegions();
-            initMap();
-            renderSidebarUI();
-        };
-    </script>
+                // App Bootstrapping
+                window.onload = () => {
+                    initServices();
+                    initTradeManagers();
+                    initSalesTeams();
+                    initSalesReport();
+                    initRegions();
+                    initMap();
+                    renderSidebarUI();
+                    setupSalesReportHandlers();
+                };
+            </script>
 </body>
 
 </html>
