@@ -1447,6 +1447,11 @@
                         Services</button>
                     <button class="toggle-btn clear-btn" id="btn-deselect-all" style="flex: 1 1 45%;">Deselect
                         All</button>
+                    <button class="toggle-btn" id="btn-export-data" style="flex: 1 1 45%;"
+                        title="Export Trade Manager, Sales Team, Services & Report data as JSON">Export Data</button>
+                    <button class="toggle-btn" id="btn-import-data" style="flex: 1 1 45%;"
+                        title="Import previously exported JSON data">Import Data</button>
+                    <input type="file" id="import-data-file" accept=".json,application/json" style="display: none;">
                 </div>
             </div>
 
@@ -1823,9 +1828,15 @@
                     // Tiles repeat by default; maxBounds above prevents the user
                     // from scrolling into a second copy.  Do NOT pass `bounds` here –
                     // that option clips tile *rendering* and causes the black strip.
-                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-                        subdomains: 'abcd',
+                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                        maxNativeZoom: 16,
+                        maxZoom: 19
+                    }).addTo(map);
+
+                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+                        attribution: '',
+                        maxNativeZoom: 16,
                         maxZoom: 19
                     }).addTo(map);
 
@@ -3786,6 +3797,97 @@ Intra-Asia\tUSD500/700\tUSD750/1450\tExtended\tHigher
                     dimUnselectedRegionMarkers();
                 };
 
+                // ═══════════════════════════════════════════════════════════
+                // Data Backup & Restore (Export / Import JSON)
+                // ═══════════════════════════════════════════════════════════
+                function setupDataBackupHandlers() {
+                    const exportBtn = document.getElementById('btn-export-data');
+                    const importBtn = document.getElementById('btn-import-data');
+                    const fileInput = document.getElementById('import-data-file');
+
+                    exportBtn.onclick = () => {
+                        const payload = {
+                            exportedAt: new Date().toISOString(),
+                            TRADE_MANAGERS_DATA: tradeManagers || {},
+                            SALES_TEAMS_DATA: salesTeams || {},
+                            SERVICES_DATA: SERVICES_DATA || [],
+                            SALES_REPORT_TEXT: localStorage.getItem('SALES_REPORT_TEXT'),
+                            SALES_REPORT_VISIBILITY: localStorage.getItem('SALES_REPORT_VISIBILITY')
+                        };
+
+                        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        const dateStr = new Date().toISOString().slice(0, 10);
+                        a.href = url;
+                        a.download = `msc-trade-map-backup-${dateStr}.json`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    };
+
+                    importBtn.onclick = () => {
+                        fileInput.value = '';
+                        fileInput.click();
+                    };
+
+                    fileInput.onchange = (e) => {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            try {
+                                const data = JSON.parse(ev.target.result);
+                                if (!data || typeof data !== 'object') {
+                                    throw new Error('Invalid JSON structure');
+                                }
+
+                                if (data.TRADE_MANAGERS_DATA && typeof data.TRADE_MANAGERS_DATA === 'object') {
+                                    localStorage.setItem('TRADE_MANAGERS_DATA', JSON.stringify(data.TRADE_MANAGERS_DATA));
+                                }
+                                if (data.SALES_TEAMS_DATA && typeof data.SALES_TEAMS_DATA === 'object') {
+                                    localStorage.setItem('SALES_TEAMS_DATA', JSON.stringify(data.SALES_TEAMS_DATA));
+                                }
+                                if (Array.isArray(data.SERVICES_DATA)) {
+                                    localStorage.setItem('SERVICES_DATA', JSON.stringify(data.SERVICES_DATA));
+                                }
+                                if (typeof data.SALES_REPORT_TEXT === 'string') {
+                                    localStorage.setItem('SALES_REPORT_TEXT', data.SALES_REPORT_TEXT);
+                                }
+                                if (typeof data.SALES_REPORT_VISIBILITY === 'string') {
+                                    localStorage.setItem('SALES_REPORT_VISIBILITY', data.SALES_REPORT_VISIBILITY);
+                                }
+
+                                // Re-initialize app state & refresh UI
+                                initServices();
+                                initTradeManagers();
+                                initSalesTeams();
+                                initSalesReport();
+                                renderSidebarUI();
+                                if (typeof renderTradeManagerTab === 'function' && document.getElementById('panel-mgr').classList.contains('active')) {
+                                    renderTradeManagerTab();
+                                }
+                                if (typeof renderSalesTab === 'function' && document.getElementById('panel-sales').classList.contains('active')) {
+                                    renderSalesTab();
+                                }
+                                if (typeof updateSelectedPortDetail === 'function') {
+                                    updateSelectedPortDetail();
+                                }
+
+                                const mgrCount = Object.keys(tradeManagers || {}).length;
+                                const salesCount = Object.keys(salesTeams || {}).length;
+                                const svcCount = (SERVICES_DATA || []).length;
+                                alert(`Import complete!\n- Trade Managers: ${mgrCount} regions\n- Sales Teams: ${salesCount} regions\n- Services: ${svcCount}`);
+                            } catch (err) {
+                                alert('Failed to import JSON backup: ' + err.message);
+                            }
+                        };
+                        reader.readAsText(file);
+                    };
+                }
+
                 // App Bootstrapping
                 window.onload = () => {
                     initServices();
@@ -3796,6 +3898,7 @@ Intra-Asia\tUSD500/700\tUSD750/1450\tExtended\tHigher
                     initMap();
                     renderSidebarUI();
                     setupSalesReportHandlers();
+                    setupDataBackupHandlers();
                 };
             </script>
 </body>
